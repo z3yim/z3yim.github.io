@@ -4,5 +4,7 @@ Public pages of ZLM Software (GitHub Pages user site). Static HTML only: no scri
 
 - `zlm-clean-pro/privacy-policy.html`: ZLM Clean Pro privacy policy (English + Arabic). It is generated: do not edit it here.
   Source: `ZLM Clean Pro\ZLM_Studio_Cleaner_v3.2.0_dev\store\privacy-policy.html`, made by `store\make_privacy_page.py`.
+- `mp3zero/privacy-policy.html`: MP3zero privacy policy (English + Arabic). Generated: do not edit it here.
+  Made by `MP3zero\tools\make_privacy_page.py` from `MP3zero\legal\{en,ar}\PRIVACY_POLICY.md`.
 
 Copyright © 2026 ZLM Software
