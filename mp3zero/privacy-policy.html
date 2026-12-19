@@ -36,18 +36,20 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em}
 <li>The audio files and folders you add, drop or right-click, to remove their metadata. Their names stay the same.</li>
 <li>Its settings, in the Windows registry under HKEY_CURRENT_USER\Software\ZLM Software\MP3zero: language, theme, the right-click menu switch, the automatic update switch, the time of the last update check, the highest version seen, and the accepted terms version.</li>
 <li>A report of files that could not be cleaned (their paths and the reason), in %LOCALAPPDATA%\ZLM Software\MP3zero\Logs\last-report.txt. It is replaced on the next run that skips a file and never leaves your PC.</li>
-<li>Update downloads, in %LOCALAPPDATA%\ZLM Software\MP3zero\Updates.</li>
+<li>Update downloads (GitHub edition only), in %LOCALAPPDATA%\ZLM Software\MP3zero\Updates.</li>
 <li>Your Windows display language and app theme, to show MP3zero in your language and colours.</li>
 </ul>
 <h2>3. Network use</h2>
-<p>MP3zero connects to the internet only to check for and download its own updates:</p>
+<p>MP3zero has two editions. They clean files in the same way and differ only in how they are updated.</p>
+<p><strong>Microsoft Store edition.</strong> It makes no internet connection of its own and has no update check. Microsoft Store downloads and installs its updates, under Microsoft&#x27;s privacy statement: <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer">https://privacy.microsoft.com/privacystatement</a>.</p>
+<p><strong>GitHub edition</strong> (installed with MP3zero-Setup). It connects to the internet only to check for and download its own updates:</p>
 <ul>
 <li>when &quot;Check for updates automatically&quot; is on (the default), at most once a day when the main window opens; and</li>
 <li>when you choose &quot;Check for updates&quot;.</li>
 </ul>
 <p>It sends a standard HTTPS request to api.github.com and, for a download, to github.com and GitHub&#x27;s download servers. GitHub (a Microsoft company) receives your IP address and the program name &quot;MP3zero-Updater&quot;, as with any web request, under its own privacy statement: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a>. No file, path, tag or other personal data is sent. The right-click cleaning and the cleaning in the main window never use the network. You can turn the automatic check off in Settings &gt; Updates.</p>
 <h2>4. Removing your data</h2>
-<p>Uninstalling MP3zero offers to delete its settings and data. You can also delete the registry key and the folder named above at any time.</p>
+<p>Uninstalling the GitHub edition offers to delete its settings and data. You can also delete the registry key and the folder named above at any time. Windows keeps the Microsoft Store edition&#x27;s settings and data inside the app&#x27;s own package and deletes them when you uninstall it.</p>
 <h2>5. Children</h2>
 <p>MP3zero collects no personal data from anyone, including children.</p>
 <h2>6. Changes and contact</h2>
@@ -64,18 +66,20 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em}
 <li>الملفات والمجلدات الصوتية التي تضيفها أو تفلتها أو تنقر عليها بزر الفأرة الأيمن، لحذف بياناتها الوصفية. أسماؤها لا تتغير.</li>
 <li>إعداداته في سجل Windows تحت HKEY_CURRENT_USER\Software\ZLM Software\MP3zero: اللغة، والمظهر، ومفتاح قائمة كليك يمين، ومفتاح التحديث التلقائي، ووقت آخر تحقق من التحديثات، وأعلى إصدار ظهر، وإصدار الشروط المقبول.</li>
 <li>تقرير بالملفات التي تعذّر تنظيفها (مساراتها وسبب ذلك) في %LOCALAPPDATA%\ZLM Software\MP3zero\Logs\last-report.txt. يُستبدل في المرة التالية التي يُتخطّى فيها ملف، ولا يغادر جهازك أبداً.</li>
-<li>تنزيلات التحديثات في %LOCALAPPDATA%\ZLM Software\MP3zero\Updates.</li>
+<li>تنزيلات التحديثات (نسخة GitHub فقط) في %LOCALAPPDATA%\ZLM Software\MP3zero\Updates.</li>
 <li>لغة عرض Windows ومظهر التطبيقات، لعرض MP3zero بلغتك وألوانك.</li>
 </ul>
 <h2>3. استخدام الشبكة</h2>
-<p>لا يتصل MP3zero بالإنترنت إلا للتحقق من تحديثاته وتنزيلها:</p>
+<p>لبرنامج MP3zero نسختان تنظّفان الملفات بالطريقة نفسها، ولا تختلفان إلا في طريقة التحديث.</p>
+<p><strong>نسخة Microsoft Store.</strong> لا تُجري أي اتصال بالإنترنت من تلقاء نفسها، ولا تتحقق من التحديثات. متجر Microsoft Store هو الذي ينزّل تحديثاتها ويثبّتها، وفق بيان خصوصية Microsoft: <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer">https://privacy.microsoft.com/privacystatement</a>.</p>
+<p><strong>نسخة GitHub</strong> (المثبّتة عبر MP3zero-Setup). لا تتصل بالإنترنت إلا للتحقق من تحديثاتها وتنزيلها:</p>
 <ul>
 <li>عند تفعيل &quot;التحقق من التحديثات تلقائياً&quot; (مفعّل افتراضياً)، مرة واحدة يومياً على الأكثر عند فتح النافذة الرئيسية؛</li>
 <li>وعند اختيارك &quot;التحقق من التحديثات&quot;.</li>
 </ul>
 <p>يرسل طلب HTTPS عادياً إلى api.github.com، وعند التنزيل إلى github.com وخوادم التنزيل التابعة لـ GitHub. تستلم GitHub (التابعة لشركة Microsoft) عنوان IP واسم البرنامج &quot;MP3zero-Updater&quot; كما في أي طلب ويب، وفق بيان الخصوصية الخاص بها: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a>. لا يُرسَل أي ملف أو مسار أو وسم أو أي بيانات شخصية أخرى. التنظيف من قائمة كليك يمين ومن النافذة الرئيسية لا يستخدم الشبكة أبداً. يمكنك إيقاف التحقق التلقائي من الإعدادات &gt; التحديثات.</p>
 <h2>4. حذف بياناتك</h2>
-<p>عند إلغاء تثبيت MP3zero يُعرض عليك حذف إعداداته وبياناته. ويمكنك أيضاً حذف مفتاح السجل والمجلد المذكورين أعلاه في أي وقت.</p>
+<p>عند إلغاء تثبيت نسخة GitHub يُعرض عليك حذف إعداداتها وبياناتها. ويمكنك أيضاً حذف مفتاح السجل والمجلد المذكورين أعلاه في أي وقت. أما نسخة Microsoft Store فيحفظ Windows إعداداتها وبياناتها داخل حزمة التطبيق نفسها، ويحذفها عند إلغاء تثبيتها.</p>
 <h2>5. الأطفال</h2>
 <p>لا يجمع MP3zero أي بيانات شخصية من أي أحد، بمن فيهم الأطفال.</p>
 <h2>6. التغييرات والتواصل</h2>
