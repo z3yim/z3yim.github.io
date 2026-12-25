@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>ZLM Photo AI — Privacy Policy · سياسة الخصوصية</title>
+<style>
+:root{color-scheme:light dark;--bg:#F4F5F9;--card:#FFFFFF;--text:#1B1C24;--muted:#5A5C6B;--line:#DEDFE8;--accent:#5B3FD6}
+@media (prefers-color-scheme:dark){:root{--bg:#0E0F15;--card:#15161E;--text:#ECEDF3;--muted:#A3A5B5;--line:#2A2B37;--accent:#9378FF}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI Variable Text","Segoe UI",Tahoma,Arial,sans-serif}
+nav{max-width:860px;margin:0 auto;padding:20px 20px 0;display:flex;gap:16px;justify-content:flex-end}
+nav a{color:var(--accent);font-weight:600}
+article{max-width:860px;margin:16px auto 32px;padding:28px 32px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+h1{font-size:1.6em;line-height:1.3;margin:0 0 8px}
+h2{font-size:1.15em;margin:28px 0 6px}
+p,ul{margin:6px 0}
+.table{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92em}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top;overflow-wrap:anywhere}
+ul{padding-inline-start:24px}
+a{color:var(--accent);overflow-wrap:anywhere}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;unicode-bidi:isolate}
+.meta{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><a href="#en" hreflang="en">English</a><a href="#ar" hreflang="ar" lang="ar">العربية</a></nav>
+<article id="en" lang="en" dir="ltr">
+<h1>ZLM Photo AI — Privacy Policy</h1>
+<p class="meta">Terms version 1.3 • Effective 2026-12-24</p>
+<p class="meta">Copyright © 2026 ZLM Software</p>
+<p>This policy describes what ZLM Photo AI actually does with your data. It was written from the app&#x27;s source code (version 0.5.3 and later) and is checked again for every release.</p>
+<h2>1. Summary</h2>
+<ul>
+<li>Your photos are processed <strong>only on your PC</strong>. No image, file name, prompt or personal data is uploaded by the app.
+</li>
+<li>There is <strong>no telemetry</strong>, no analytics, no advertising, no account and no tracking identifier.
+</li>
+<li>The app connects to the internet only to check for updates and to download the updates, AI engines and models that you confirm.
+</li>
+<li>ZLM Software does not receive, collect or sell any data about you.
+</li></ul>
+<h2>2. Your photos, prompts and metadata</h2>
+<ul>
+<li>Images you open are read from your disk and processed in memory and by the local AI engine. The local engine (ComfyUI) is started by the app and listens only on 127.0.0.1 (your own PC, port 8190); it is not reachable from the network.
+</li>
+<li>During a job, a working copy of the image is written to the app&#x27;s private folder <code>%LOCALAPPDATA%\ZLM\PhotoAI\engine-io</code> and deleted after the job.
+</li>
+<li>Your original file is never changed. An export never replaces a file that exists: the new file gets a number.
+</li>
+<li>Exported images (PNG, JPG, WebP, TIFF, AVIF, HEIC) keep the colour profile and, unless you turn it off when you export, the photo&#x27;s information (EXIF, for example the camera model, the date and the exposure). The location (GPS) and the maker&#x27;s private data are removed. The location is kept only if you turn on &quot;Keep the location (GPS)&quot; for that export; the switch is off every time. The image is rotated according to its EXIF orientation when it is opened.
+</li>
+<li>Your editing steps stay in memory while the photo is open. When there are many, the older ones are kept in the app&#x27;s private folder <code>%LOCALAPPDATA%\ZLM\PhotoAI\temp</code> (at most 4 GB) and deleted when you open another photo or close the app.
+</li>
+<li>The photo analysis and the face protection run on your PC only. The app uses the face finder that is part of Windows to learn where faces are in the open photo, not who they belong to. These positions stay in memory while the photo is open; they are not saved or sent.
+</li>
+<li>AI Edit prompts are processed locally. Your favourites, your own prompts and the 20 most recent prompts are saved in <code>%LOCALAPPDATA%\ZLM\PhotoAI\ai-edit\prompts.json</code>.
+</li></ul>
+<h2>3. Network connections</h2>
+<div class="table"><table><thead><tr><th scope="col">Destination</th><th scope="col">Why</th><th scope="col">When</th><th scope="col">Can it be turned off?</th></tr></thead><tbody>
+<tr><td>api.github.com (repository z3yim/ZLM-Photo-AI)</td><td>Look up the latest release and its signature; look up the previous release for &quot;Restore previous version&quot;</td><td>At start-up (about 2.5 s after the window opens) if &quot;Check for updates on startup&quot; is on (default), and when you press Updates or Restore</td><td>Yes: Settings › Updates. Manual checks happen only when you ask</td></tr>
+<tr><td>github.com, objects.githubusercontent.com, release-assets.githubusercontent.com</td><td>Download an update or previous version you chose; the ComfyUI runtime (Comfy-Org/ComfyUI); Real-ESRGAN, SwinIR, FBCNN and SCUNet weights; Real-ESRGAN ncnn Vulkan</td><td>Only after you confirm the download</td><td>Yes: do not confirm; the CPU engine needs no download</td></tr>
+<tr><td>raw.githubusercontent.com (repository ylchen333/ComfyUI-VOSR2)</td><td>Download the VOSR 2.0 node source files (about 110 KB, pinned commit and SHA-256)</td><td>During the AI runtime installation you confirmed, or a Repair you start, when no copy of the node is already on your PC</td><td>Yes: do not install the AI runtime</td></tr>
+<tr><td>huggingface.co and its download servers (*.hf.co)</td><td>FLUX.2 [klein] 4B and the safety classifier for AI Edit; VOSR 2.0 model files (CSWRY/VOSR), downloaded by the app on the first use of VOSR; BiRefNet, BiRefNet HR-matting, ViTMatte and SAM 2.1 weights</td><td>Only after you confirm the AI Edit installation, the first VOSR use or the download of the model</td><td>Yes: do not install AI Edit or use these engines</td></tr>
+<tr><td>drive.usercontent.google.com (Google Drive)</td><td>NAFNet weights, from the link its authors publish</td><td>Only after you confirm the download</td><td>Yes: do not install NAFNet</td></tr>
+<tr><td>files.pythonhosted.org (PyPI)</td><td>Five Python packages that AI Edit needs</td><td>During the AI Edit installation you confirmed</td><td>Yes: do not install AI Edit</td></tr>
+</tbody></table></div>
+<p>What these services can see: your <strong>IP address</strong>, the time of the request, the file requested, and a user-agent header (the app sends &quot;ZLM-Photo-AI&quot;; the VOSR download uses the Hugging Face library&#x27;s header with software version numbers). Under the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021) an IP address can be personal data. The app sends no account, cookie, image or device identifier. These services are run by third parties, may store data outside the UAE and have their own privacy policies:</p>
+<ul>
+<li>GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>
+</li>
+<li>Hugging Face: <a href="https://huggingface.co/privacy" rel="noopener noreferrer">https://huggingface.co/privacy</a>
+</li>
+<li>Google: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">https://policies.google.com/privacy</a>
+</li>
+<li>PyPI (Python Software Foundation): <a href="https://policies.python.org/pypi.org/Privacy-Notice/" rel="noopener noreferrer">https://policies.python.org/pypi.org/Privacy-Notice/</a>
+</li></ul>
+<p>Links you click in the app (for example &quot;Official releases&quot; or links in these documents) open in your web browser. Nothing else connects to the internet.</p>
+<h2>4. Data stored on your PC</h2>
+<ul>
+<li><strong>Settings</strong>: Windows registry, <code>HKEY_CURRENT_USER\Software\ZLM\PhotoAI</code> (language, theme, update and engine options, Storage &amp; Cleanup options, AI Edit options, and <code>legal_accepted_version</code> / <code>legal_accepted_at</code> when you accept these Terms).
+</li>
+<li><strong>App data</strong>: <code>%LOCALAPPDATA%\ZLM\PhotoAI</code>:
+<ul>
+<li><code>engines.json</code>: engine test results, hardware check cache, update history and start-up status;
+</li>
+<li><code>engines\</code> and <code>shared-models\</code>: downloaded AI runtimes and models;
+</li>
+<li><code>ai-edit\</code>: AI Edit packages and your prompts;
+</li>
+<li><code>engine_folder_approvals.json</code>: AI engine folders you chose to keep using although other Windows accounts can change them, with a fingerprint of their permissions (no file contents);
+</li>
+<li><code>logs\</code>: error and engine logs; your user folder is replaced by <code>%USERPROFILE%</code>; kept at most 7 days / 50 MB;
+</li>
+<li><code>cache\</code> (at most 30 days / 512 MB), <code>temp\</code>, <code>engine-io\</code>, <code>downloads\</code> (partial downloads) and <code>updates\</code> (installer copies for rollback).
+</li></ul>
+</li>
+<li>To check compatibility, the app reads your graphics card, driver, memory and Windows version locally. This is shown in the System report and is not sent anywhere. If you copy the report and share it, you decide what to share.
+</li>
+<li>To make sure the AI engine is the one you chose, the app reads locally which program answers on its port (8190) and who can change the engine folder. It changes nothing and sends nothing.
+</li></ul>
+<h2>5. Deleting your data</h2>
+<ul>
+<li>Settings › Maintenance › Storage &amp; Cleanup removes temporary files, logs and cache.
+</li>
+<li>Uninstalling (Windows Settings › Apps) asks whether to delete the app data too (default: No). Your images and an external ComfyUI folder are never deleted.
+</li>
+<li>You can also delete the folder <code>%LOCALAPPDATA%\ZLM\PhotoAI</code> and the registry key <code>HKEY_CURRENT_USER\Software\ZLM\PhotoAI</code> yourself.
+</li></ul>
+<h2>6. What the app does not do</h2>
+<p>No telemetry, no crash reports sent automatically, no advertising, no sale of data, no background service, no start with Windows, no change to Windows settings, and no access to browser data.</p>
+<h2>7. Your rights and contact</h2>
+<p>Because ZLM Software does not receive your data, there is normally nothing it holds about you to access, correct or delete. For any privacy question: <a href="https://github.com/z3yim/ZLM-Photo-AI/issues" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Photo-AI/issues</a> (do not post private data there). Security reports: <a href="https://github.com/z3yim/ZLM-Photo-AI/security/policy" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Photo-AI/security/policy</a></p>
+<p>ZLM Photo AI • Terms version 1.3 • Copyright © 2026 ZLM Software</p>
+</article>
+<article id="ar" lang="ar" dir="rtl">
+<h1>ZLM Photo AI — سياسة الخصوصية</h1>
+<p class="meta">إصدار الشروط 1.3 • تاريخ السريان 2026-12-24</p>
+<p class="meta">Copyright © 2026 ZLM Software</p>
+<p>تصف هذه السياسة ما يفعله ZLM Photo AI فعليًا ببياناتك. كُتبت بعد فحص الكود المصدري للتطبيق (الإصدار 0.5.3 وما بعده)، وتُراجع من جديد مع كل إصدار.</p>
+<h2>1. الخلاصة</h2>
+<ul>
+<li>تُعالَج صورك <strong>على جهازك فقط</strong>، ولا يرفع التطبيق أي صورة أو اسم ملف أو وصف نصي أو بيانات شخصية.
+</li>
+<li><strong>لا توجد أي قياسات عن بُعد (Telemetry)</strong>، ولا تحليلات، ولا إعلانات، ولا حسابات، ولا معرّفات للتتبع.
+</li>
+<li>لا يتصل التطبيق بالإنترنت إلا للتحقق من التحديثات، ولتنزيل التحديثات ومحركات الذكاء الاصطناعي ونماذجه التي توافق عليها.
+</li>
+<li>لا تستقبل ZLM Software أي بيانات عنك ولا تجمعها ولا تبيعها.
+</li></ul>
+<h2>2. صورك والأوصاف النصية والبيانات الوصفية</h2>
+<ul>
+<li>تُقرأ الصور التي تفتحها من قرصك، وتُعالج في الذاكرة وبواسطة محرك الذكاء الاصطناعي المحلي. يشغّل التطبيقُ المحركَ المحلي (ComfyUI) بحيث يستمع على العنوان 127.0.0.1 فقط (جهازك نفسه، المنفذ 8190)، فلا يمكن الوصول إليه من الشبكة.
+</li>
+<li>أثناء المعالجة تُكتب نسخة عمل من الصورة في مجلد التطبيق الخاص <code>%LOCALAPPDATA%\ZLM\PhotoAI\engine-io</code> ثم تُحذف بعد انتهاء المهمة.
+</li>
+<li>لا يغيّر التطبيق ملفك الأصلي أبدًا. ولا يستبدل التصدير أي ملف موجود، بل يأخذ الملف الجديد رقمًا.
+</li>
+<li>تحتفظ الصور المصدَّرة (PNG وJPG وWebP وTIFF وAVIF وHEIC) بملف الألوان، وبمعلومات الصورة (EXIF، مثل طراز الكاميرا والتاريخ وإعدادات التصوير) ما لم توقف حفظها عند التصدير. ويُحذف منها موقع التصوير (GPS) والبيانات الخاصة بالشركة المصنّعة. ولا يُحفظ الموقع إلا إذا فعّلت خيار &quot;حفظ موقع التصوير GPS&quot; في ذلك التصدير، وهو متوقف في كل مرة. وعند فتح الصورة تُدار وفق اتجاهها المسجّل في EXIF.
+</li>
+<li>تبقى خطوات التعديل في الذاكرة ما دامت الصورة مفتوحة. وعندما تكثر تُحفظ الأقدم منها في مجلد التطبيق الخاص <code>%LOCALAPPDATA%\ZLM\PhotoAI\temp</code> (بحد أقصى 4 GB)، ثم تُحذف عند فتح صورة أخرى أو إغلاق التطبيق.
+</li>
+<li>يعمل تحليل الصورة وحماية ملامح الوجه على جهازك فقط. ويستخدم التطبيق أداة العثور على الوجوه المدمجة في Windows لمعرفة مواضع الوجوه في الصورة المفتوحة، لا هوية أصحابها. وتبقى هذه المواضع في الذاكرة ما دامت الصورة مفتوحة، ولا تُحفظ ولا تُرسل.
+</li>
+<li>تُعالَج أوصاف &quot;التعديل بالذكاء الاصطناعي&quot; محليًا. وتُحفظ المفضلة والأوصاف التي تكتبها وآخر 20 وصفًا في <code>%LOCALAPPDATA%\ZLM\PhotoAI\ai-edit\prompts.json</code>.
+</li></ul>
+<h2>3. الاتصالات الشبكية</h2>
+<div class="table"><table><thead><tr><th scope="col">الوجهة</th><th scope="col">السبب</th><th scope="col">متى يحدث</th><th scope="col">هل يمكن إيقافه؟</th></tr></thead><tbody>
+<tr><td>api.github.com (المستودع z3yim/ZLM-Photo-AI)</td><td>معرفة آخر إصدار وتوقيعه، ومعرفة الإصدار السابق لميزة &quot;استعادة الإصدار السابق&quot;</td><td>عند التشغيل (بعد نحو 2.5 ثانية من ظهور النافذة) إذا كان خيار &quot;التحقق من التحديثات عند التشغيل&quot; مفعّلًا (افتراضيًا)، وعند الضغط على التحديثات أو الاستعادة</td><td>نعم: الإعدادات › التحديثات. ولا يحدث التحقق اليدوي إلا بطلبك</td></tr>
+<tr><td>github.com وobjects.githubusercontent.com وrelease-assets.githubusercontent.com</td><td>تنزيل تحديث أو إصدار سابق اخترته، وبيئة تشغيل ComfyUI (Comfy-Org/ComfyUI)، وأوزان Real-ESRGAN وSwinIR وFBCNN وSCUNet، وReal-ESRGAN ncnn Vulkan</td><td>بعد تأكيدك للتنزيل فقط</td><td>نعم: لا تؤكد التنزيل؛ محرك المعالج (CPU) لا يحتاج إلى أي تنزيل</td></tr>
+<tr><td>raw.githubusercontent.com (المستودع ylchen333/ComfyUI-VOSR2)</td><td>تنزيل ملفات الكود المصدري لعقدة VOSR 2.0 (نحو 110 KB، بإيداع وبصمة SHA-256 مثبتين)</td><td>أثناء تثبيت بيئة الذكاء الاصطناعي الذي أكدته، أو عند &quot;إصلاح&quot; تبدؤه أنت، إذا لم تكن نسخة من العقدة موجودة على جهازك</td><td>نعم: لا تثبّت بيئة الذكاء الاصطناعي</td></tr>
+<tr><td>huggingface.co وخوادم التنزيل التابعة له (*.hf.co)</td><td>نموذج FLUX.2 [klein] 4B ومصنّف الأمان لـ&quot;التعديل بالذكاء الاصطناعي&quot;، وملفات نموذج VOSR 2.0 (CSWRY/VOSR) التي ينزّلها التطبيق عند أول استخدام، وأوزان BiRefNet وBiRefNet HR-matting وViTMatte وSAM 2.1</td><td>بعد تأكيدك لتثبيت &quot;التعديل بالذكاء الاصطناعي&quot; أو لأول استخدام لـ VOSR أو لتنزيل النموذج فقط</td><td>نعم: لا تثبّت &quot;التعديل بالذكاء الاصطناعي&quot; ولا تستخدم هذه المحركات</td></tr>
+<tr><td>drive.usercontent.google.com ‏(Google Drive)</td><td>أوزان NAFNet من الرابط الذي ينشره مؤلفوه</td><td>بعد تأكيدك للتنزيل فقط</td><td>نعم: لا تثبّت NAFNet</td></tr>
+<tr><td>files.pythonhosted.org (PyPI)</td><td>خمس حزم Python يحتاجها &quot;التعديل بالذكاء الاصطناعي&quot;</td><td>أثناء التثبيت الذي أكدته</td><td>نعم: لا تثبّت &quot;التعديل بالذكاء الاصطناعي&quot;</td></tr>
+</tbody></table></div>
+<p>ما الذي تراه هذه الخدمات: <strong>عنوان IP</strong> الخاص بك، ووقت الطلب، والملف المطلوب، وترويسة تعريف البرنامج (User-Agent)؛ إذ يرسل التطبيق &quot;ZLM-Photo-AI&quot;، ويستخدم تنزيل VOSR ترويسة مكتبة Hugging Face التي تتضمن أرقام إصدارات البرامج. وقد يُعدّ عنوان IP من البيانات الشخصية وفق قانون حماية البيانات الشخصية في دولة الإمارات (المرسوم بقانون اتحادي رقم 45 لسنة 2021). لا يرسل التطبيق أي حساب أو ملف تعريف ارتباط (cookie) أو صورة أو معرّف للجهاز. تديرُ هذه الخدماتِ أطرافٌ خارجية، وقد تخزّن البيانات خارج دولة الإمارات، ولكلٍّ منها سياسة خصوصية خاصة:</p>
+<ul>
+<li>GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>
+</li>
+<li>Hugging Face: <a href="https://huggingface.co/privacy" rel="noopener noreferrer">https://huggingface.co/privacy</a>
+</li>
+<li>Google: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">https://policies.google.com/privacy</a>
+</li>
+<li>PyPI (مؤسسة Python للبرمجيات): <a href="https://policies.python.org/pypi.org/Privacy-Notice/" rel="noopener noreferrer">https://policies.python.org/pypi.org/Privacy-Notice/</a>
+</li></ul>
+<p>الروابط التي تضغطها داخل التطبيق (مثل &quot;المستودع الرسمي&quot; أو الروابط في هذه المستندات) تُفتح في متصفحك. ولا يتصل أي جزء آخر من التطبيق بالإنترنت.</p>
+<h2>4. البيانات المخزّنة على جهازك</h2>
+<ul>
+<li><strong>الإعدادات</strong>: في سجل Windows تحت <code>HKEY_CURRENT_USER\Software\ZLM\PhotoAI</code> (اللغة، والمظهر، وخيارات التحديث والمحركات، وخيارات التخزين والتنظيف، وخيارات &quot;التعديل بالذكاء الاصطناعي&quot;، والحقلان <code>legal_accepted_version</code> و<code>legal_accepted_at</code> عند موافقتك على هذه الشروط).
+</li>
+<li><strong>بيانات التطبيق</strong>: في <code>%LOCALAPPDATA%\ZLM\PhotoAI</code>:
+<ul>
+<li><code>engines.json</code>: نتائج اختبار المحركات، وذاكرة فحص العتاد، وسجل التحديثات، وحالة التشغيل؛
+</li>
+<li><code>engines\</code> و<code>shared-models\</code>: بيئات التشغيل والنماذج التي نزّلتها؛
+</li>
+<li><code>ai-edit\</code>: حزم &quot;التعديل بالذكاء الاصطناعي&quot; وأوصافك؛
+</li>
+<li><code>engine_folder_approvals.json</code>: مجلدات محرك الذكاء الاصطناعي التي اخترت متابعة استخدامها رغم أن حسابات Windows أخرى تستطيع تعديلها، مع بصمة لصلاحياتها (دون محتوى الملفات)؛
+</li>
+<li><code>logs\</code>: سجلات الأخطاء والمحرك، ويُستبدل فيها مجلد المستخدم بـ <code>%USERPROFILE%</code>، وتُحفظ 7 أيام أو 50 MB كحد أقصى؛
+</li>
+<li><code>cache\</code> (30 يومًا أو 512 MB كحد أقصى)، و<code>temp\</code>، و<code>engine-io\</code>، و<code>downloads\</code> (التنزيلات غير المكتملة)، و<code>updates\</code> (نسخ ملفات التثبيت للرجوع إلى إصدار سابق).
+</li></ul>
+</li>
+<li>للتحقق من التوافق يقرأ التطبيق محليًا بيانات كرت الشاشة وتعريفه والذاكرة وإصدار Windows. تظهر هذه البيانات في &quot;تقرير النظام&quot; ولا تُرسل إلى أي جهة، وإذا نسخت التقرير وشاركته فأنت من يقرر ما يُشارَك.
+</li>
+<li>للتأكد من أن محرك الذكاء الاصطناعي هو المحرك الذي اخترته، يقرأ التطبيق محليًا البرنامج الذي يجيب على منفذه (8190) ومن يستطيع تعديل مجلد المحرك، دون أن يغيّر أو يرسل أي شيء.
+</li></ul>
+<h2>5. حذف بياناتك</h2>
+<ul>
+<li>من الإعدادات › الصيانة › التخزين والتنظيف يمكنك حذف الملفات المؤقتة والسجلات والذاكرة المؤقتة.
+</li>
+<li>عند إلغاء التثبيت (إعدادات Windows › التطبيقات) يسألك المثبّت هل تريد حذف بيانات التطبيق أيضًا (الافتراضي: لا). ولا تُحذف صورك ولا مجلد ComfyUI الخارجي أبدًا.
+</li>
+<li>يمكنك أيضًا حذف المجلد <code>%LOCALAPPDATA%\ZLM\PhotoAI</code> ومفتاح السجل <code>HKEY_CURRENT_USER\Software\ZLM\PhotoAI</code> بنفسك.
+</li></ul>
+<h2>6. ما لا يفعله التطبيق</h2>
+<p>لا قياسات عن بُعد، ولا تقارير أعطال تُرسل تلقائيًا، ولا إعلانات، ولا بيع للبيانات، ولا خدمة تعمل في الخلفية، ولا تشغيل تلقائي مع Windows، ولا تغيير لإعدادات Windows، ولا وصول إلى بيانات المتصفحات.</p>
+<h2>7. حقوقك والتواصل</h2>
+<p>لأن ZLM Software لا تستقبل بياناتك، فلا يوجد لديها عادةً ما تحتفظ به عنك للاطلاع عليه أو تصحيحه أو حذفه. لأي سؤال عن الخصوصية: <a href="https://github.com/z3yim/ZLM-Photo-AI/issues" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Photo-AI/issues</a> (لا تنشر بيانات خاصة هناك). البلاغات الأمنية: <a href="https://github.com/z3yim/ZLM-Photo-AI/security/policy" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Photo-AI/security/policy</a></p>
+<p>ZLM Photo AI • إصدار الشروط 1.3 • Copyright © 2026 ZLM Software</p>
+</article>
+</body>
+</html>
