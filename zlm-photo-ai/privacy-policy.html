@@ -30,7 +30,7 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 <nav><a href="#en" hreflang="en">English</a><a href="#ar" hreflang="ar" lang="ar">العربية</a></nav>
 <article id="en" lang="en" dir="ltr">
 <h1>ZLM Photo AI — Privacy Policy</h1>
-<p class="meta">Terms version 1.3 • Effective 2026-12-24</p>
+<p class="meta">Terms version 1.4 • Effective 2026-12-27</p>
 <p class="meta">Copyright © 2026 ZLM Software</p>
 <p>This policy describes what ZLM Photo AI actually does with your data. It was written from the app&#x27;s source code (version 0.5.3 and later) and is checked again for every release.</p>
 <h2>1. Summary</h2>
@@ -45,7 +45,7 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 </li></ul>
 <h2>2. Your photos, prompts and metadata</h2>
 <ul>
-<li>Images you open are read from your disk and processed in memory and by the local AI engine. The local engine (ComfyUI) is started by the app and listens only on 127.0.0.1 (your own PC, port 8190); it is not reachable from the network.
+<li>Images you open are read from your disk and processed in memory and by the local AI engine. The local engine (ComfyUI) is started by the app and listens only on 127.0.0.1 (your own PC, port 8190 or the next free one); it is not reachable from the network.
 </li>
 <li>During a job, a working copy of the image is written to the app&#x27;s private folder <code>%LOCALAPPDATA%\ZLM\PhotoAI\engine-io</code> and deleted after the job.
 </li>
@@ -53,18 +53,20 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 </li>
 <li>Exported images (PNG, JPG, WebP, TIFF, AVIF, HEIC) keep the colour profile and, unless you turn it off when you export, the photo&#x27;s information (EXIF, for example the camera model, the date and the exposure). The location (GPS) and the maker&#x27;s private data are removed. The location is kept only if you turn on &quot;Keep the location (GPS)&quot; for that export; the switch is off every time. The image is rotated according to its EXIF orientation when it is opened.
 </li>
-<li>Your editing steps stay in memory while the photo is open. When there are many, the older ones are kept in the app&#x27;s private folder <code>%LOCALAPPDATA%\ZLM\PhotoAI\temp</code> (at most 4 GB) and deleted when you open another photo or close the app.
+<li>Your editing steps stay in memory while the photo is open. When there are many, the older ones are kept in the app&#x27;s private folder <code>%LOCALAPPDATA%\ZLM\PhotoAI\temp</code> (at most 4 GB) and deleted when you close that photo or the app. When several photos are open, the ones you are not looking at are kept there too, and are removed in the same way.
 </li>
-<li>The photo analysis and the face protection run on your PC only. The app uses the face finder that is part of Windows to learn where faces are in the open photo, not who they belong to. These positions stay in memory while the photo is open; they are not saved or sent.
+<li>The photo analysis and the face protection run on your PC only. The app uses the face finder that is part of Windows to learn where faces are in the open photo, not who they belong to. These positions stay in memory while the photo is open; they are not saved or sent. When a local text finder is installed, the app also learns where written text is, to protect it; it does not read the text.
+</li>
+<li>When you process many photos, the app keeps the list of their file paths and settings in <code>%LOCALAPPDATA%\ZLM\PhotoAI\batch.json</code>, so that you can continue after an interruption. The photos themselves are not copied. The list is removed when the work is finished or when you clear it.
 </li>
 <li>AI Edit prompts are processed locally. Your favourites, your own prompts and the 20 most recent prompts are saved in <code>%LOCALAPPDATA%\ZLM\PhotoAI\ai-edit\prompts.json</code>.
 </li></ul>
 <h2>3. Network connections</h2>
 <div class="table"><table><thead><tr><th scope="col">Destination</th><th scope="col">Why</th><th scope="col">When</th><th scope="col">Can it be turned off?</th></tr></thead><tbody>
 <tr><td>api.github.com (repository z3yim/ZLM-Photo-AI)</td><td>Look up the latest release and its signature; look up the previous release for &quot;Restore previous version&quot;</td><td>At start-up (about 2.5 s after the window opens) if &quot;Check for updates on startup&quot; is on (default), and when you press Updates or Restore</td><td>Yes: Settings › Updates. Manual checks happen only when you ask</td></tr>
-<tr><td>github.com, objects.githubusercontent.com, release-assets.githubusercontent.com</td><td>Download an update or previous version you chose; the ComfyUI runtime (Comfy-Org/ComfyUI); Real-ESRGAN, SwinIR, FBCNN and SCUNet weights; Real-ESRGAN ncnn Vulkan</td><td>Only after you confirm the download</td><td>Yes: do not confirm; the CPU engine needs no download</td></tr>
+<tr><td>github.com, objects.githubusercontent.com, release-assets.githubusercontent.com</td><td>Download an update or previous version you chose; the ComfyUI runtime (Comfy-Org/ComfyUI); Real-ESRGAN, SwinIR, FBCNN and SCUNet weights; Real-ESRGAN ncnn Vulkan; stable-diffusion.cpp</td><td>Only after you confirm the download</td><td>Yes: do not confirm; the CPU engine needs no download</td></tr>
 <tr><td>raw.githubusercontent.com (repository ylchen333/ComfyUI-VOSR2)</td><td>Download the VOSR 2.0 node source files (about 110 KB, pinned commit and SHA-256)</td><td>During the AI runtime installation you confirmed, or a Repair you start, when no copy of the node is already on your PC</td><td>Yes: do not install the AI runtime</td></tr>
-<tr><td>huggingface.co and its download servers (*.hf.co)</td><td>FLUX.2 [klein] 4B and the safety classifier for AI Edit; VOSR 2.0 model files (CSWRY/VOSR), downloaded by the app on the first use of VOSR; BiRefNet, BiRefNet HR-matting, ViTMatte and SAM 2.1 weights</td><td>Only after you confirm the AI Edit installation, the first VOSR use or the download of the model</td><td>Yes: do not install AI Edit or use these engines</td></tr>
+<tr><td>huggingface.co and its download servers (*.hf.co)</td><td>FLUX.2 [klein] 4B and the safety classifier for AI Edit; VOSR 2.0 model files (CSWRY/VOSR), downloaded by the app on the first use of VOSR; BiRefNet, BiRefNet HR-matting, ViTMatte, SAM 2.1, Depth Anything 3, PP-OCRv6 and Kandinsky ImageSR 2.0 weights; on cards that need them, the Q4 files of FLUX.2 [klein] and Qwen3</td><td>Only after you confirm the AI Edit installation, the first VOSR use or the download of the model</td><td>Yes: do not install AI Edit or use these engines</td></tr>
 <tr><td>drive.usercontent.google.com (Google Drive)</td><td>NAFNet weights, from the link its authors publish</td><td>Only after you confirm the download</td><td>Yes: do not install NAFNet</td></tr>
 <tr><td>files.pythonhosted.org (PyPI)</td><td>Five Python packages that AI Edit needs</td><td>During the AI Edit installation you confirmed</td><td>Yes: do not install AI Edit</td></tr>
 </tbody></table></div>
@@ -85,7 +87,7 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 </li>
 <li><strong>App data</strong>: <code>%LOCALAPPDATA%\ZLM\PhotoAI</code>:
 <ul>
-<li><code>engines.json</code>: engine test results, hardware check cache, update history and start-up status;
+<li><code>engines.json</code>: engine test results, hardware check cache, update history and start-up status, and, while &quot;Learn from this PC&quot; is on, the time and the errors of each engine on your PC (no photos, file names or descriptions). You can turn this off and clear it in Settings › Performance;
 </li>
 <li><code>engines\</code> and <code>shared-models\</code>: downloaded AI runtimes and models;
 </li>
@@ -98,9 +100,9 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 <li><code>cache\</code> (at most 30 days / 512 MB), <code>temp\</code>, <code>engine-io\</code>, <code>downloads\</code> (partial downloads) and <code>updates\</code> (installer copies for rollback).
 </li></ul>
 </li>
-<li>To check compatibility, the app reads your graphics card, driver, memory and Windows version locally. This is shown in the System report and is not sent anywhere. If you copy the report and share it, you decide what to share.
+<li>To check compatibility, the app reads your graphics card, driver, memory and Windows version locally. This is shown in the System report and is not sent anywhere. If you copy the report and share it, you decide what to share. The report of &quot;Check my PC&quot; holds no photos, descriptions, names or folders, and is saved only where you choose.
 </li>
-<li>To make sure the AI engine is the one you chose, the app reads locally which program answers on its port (8190) and who can change the engine folder. It changes nothing and sends nothing.
+<li>To make sure the AI engine is the one you chose, the app reads locally which program answers on its port and who can change the engine folder. It changes nothing and sends nothing.
 </li></ul>
 <h2>5. Deleting your data</h2>
 <ul>
@@ -114,11 +116,11 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 <p>No telemetry, no crash reports sent automatically, no advertising, no sale of data, no background service, no start with Windows, no change to Windows settings, and no access to browser data.</p>
 <h2>7. Your rights and contact</h2>
 <p>Because ZLM Software does not receive your data, there is normally nothing it holds about you to access, correct or delete. For any privacy question: <a href="https://github.com/z3yim/ZLM-Photo-AI/issues" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Photo-AI/issues</a> (do not post private data there). Security reports: <a href="https://github.com/z3yim/ZLM-Photo-AI/security/policy" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Photo-AI/security/policy</a></p>
-<p>ZLM Photo AI • Terms version 1.3 • Copyright © 2026 ZLM Software</p>
+<p>ZLM Photo AI • Terms version 1.4 • Copyright © 2026 ZLM Software</p>
 </article>
 <article id="ar" lang="ar" dir="rtl">
 <h1>ZLM Photo AI — سياسة الخصوصية</h1>
-<p class="meta">إصدار الشروط 1.3 • تاريخ السريان 2026-12-24</p>
+<p class="meta">إصدار الشروط 1.4 • تاريخ السريان 2026-12-27</p>
 <p class="meta">Copyright © 2026 ZLM Software</p>
 <p>تصف هذه السياسة ما يفعله ZLM Photo AI فعليًا ببياناتك. كُتبت بعد فحص الكود المصدري للتطبيق (الإصدار 0.5.3 وما بعده)، وتُراجع من جديد مع كل إصدار.</p>
 <h2>1. الخلاصة</h2>
@@ -133,7 +135,7 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 </li></ul>
 <h2>2. صورك والأوصاف النصية والبيانات الوصفية</h2>
 <ul>
-<li>تُقرأ الصور التي تفتحها من قرصك، وتُعالج في الذاكرة وبواسطة محرك الذكاء الاصطناعي المحلي. يشغّل التطبيقُ المحركَ المحلي (ComfyUI) بحيث يستمع على العنوان 127.0.0.1 فقط (جهازك نفسه، المنفذ 8190)، فلا يمكن الوصول إليه من الشبكة.
+<li>تُقرأ الصور التي تفتحها من قرصك، وتُعالج في الذاكرة وبواسطة محرك الذكاء الاصطناعي المحلي. يشغّل التطبيقُ المحركَ المحلي (ComfyUI) بحيث يستمع على العنوان 127.0.0.1 فقط (جهازك نفسه، المنفذ 8190 أو أول منفذ حر بعده)، فلا يمكن الوصول إليه من الشبكة.
 </li>
 <li>أثناء المعالجة تُكتب نسخة عمل من الصورة في مجلد التطبيق الخاص <code>%LOCALAPPDATA%\ZLM\PhotoAI\engine-io</code> ثم تُحذف بعد انتهاء المهمة.
 </li>
@@ -141,18 +143,20 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 </li>
 <li>تحتفظ الصور المصدَّرة (PNG وJPG وWebP وTIFF وAVIF وHEIC) بملف الألوان، وبمعلومات الصورة (EXIF، مثل طراز الكاميرا والتاريخ وإعدادات التصوير) ما لم توقف حفظها عند التصدير. ويُحذف منها موقع التصوير (GPS) والبيانات الخاصة بالشركة المصنّعة. ولا يُحفظ الموقع إلا إذا فعّلت خيار &quot;حفظ موقع التصوير GPS&quot; في ذلك التصدير، وهو متوقف في كل مرة. وعند فتح الصورة تُدار وفق اتجاهها المسجّل في EXIF.
 </li>
-<li>تبقى خطوات التعديل في الذاكرة ما دامت الصورة مفتوحة. وعندما تكثر تُحفظ الأقدم منها في مجلد التطبيق الخاص <code>%LOCALAPPDATA%\ZLM\PhotoAI\temp</code> (بحد أقصى 4 GB)، ثم تُحذف عند فتح صورة أخرى أو إغلاق التطبيق.
+<li>تبقى خطوات التعديل في الذاكرة ما دامت الصورة مفتوحة. وعندما تكثر تُحفظ الأقدم منها في مجلد التطبيق الخاص <code>%LOCALAPPDATA%\ZLM\PhotoAI\temp</code> (بحد أقصى 4 GB)، ثم تُحذف عند إغلاق تلك الصورة أو إغلاق التطبيق. وعند فتح عدة صور تُحفظ هناك أيضًا الصور التي لا تشاهدها، وتُحذف بالطريقة نفسها.
 </li>
-<li>يعمل تحليل الصورة وحماية ملامح الوجه على جهازك فقط. ويستخدم التطبيق أداة العثور على الوجوه المدمجة في Windows لمعرفة مواضع الوجوه في الصورة المفتوحة، لا هوية أصحابها. وتبقى هذه المواضع في الذاكرة ما دامت الصورة مفتوحة، ولا تُحفظ ولا تُرسل.
+<li>يعمل تحليل الصورة وحماية ملامح الوجه على جهازك فقط. ويستخدم التطبيق أداة العثور على الوجوه المدمجة في Windows لمعرفة مواضع الوجوه في الصورة المفتوحة، لا هوية أصحابها. وتبقى هذه المواضع في الذاكرة ما دامت الصورة مفتوحة، ولا تُحفظ ولا تُرسل. وعند تثبيت محرك اكتشاف النصوص المحلي يعرف التطبيق أيضًا مكان النصوص المكتوبة ليحميها، ولا يقرؤها.
+</li>
+<li>عند معالجة مجموعة صور يحتفظ التطبيق بقائمة مسارات ملفاتها وإعداداتها في <code>%LOCALAPPDATA%\ZLM\PhotoAI\batch.json</code> لتتمكن من المتابعة بعد أي انقطاع. ولا تُنسخ الصور نفسها. وتُحذف القائمة عند اكتمال العمل أو عندما تمسحها.
 </li>
 <li>تُعالَج أوصاف &quot;التعديل بالذكاء الاصطناعي&quot; محليًا. وتُحفظ المفضلة والأوصاف التي تكتبها وآخر 20 وصفًا في <code>%LOCALAPPDATA%\ZLM\PhotoAI\ai-edit\prompts.json</code>.
 </li></ul>
 <h2>3. الاتصالات الشبكية</h2>
 <div class="table"><table><thead><tr><th scope="col">الوجهة</th><th scope="col">السبب</th><th scope="col">متى يحدث</th><th scope="col">هل يمكن إيقافه؟</th></tr></thead><tbody>
 <tr><td>api.github.com (المستودع z3yim/ZLM-Photo-AI)</td><td>معرفة آخر إصدار وتوقيعه، ومعرفة الإصدار السابق لميزة &quot;استعادة الإصدار السابق&quot;</td><td>عند التشغيل (بعد نحو 2.5 ثانية من ظهور النافذة) إذا كان خيار &quot;التحقق من التحديثات عند التشغيل&quot; مفعّلًا (افتراضيًا)، وعند الضغط على التحديثات أو الاستعادة</td><td>نعم: الإعدادات › التحديثات. ولا يحدث التحقق اليدوي إلا بطلبك</td></tr>
-<tr><td>github.com وobjects.githubusercontent.com وrelease-assets.githubusercontent.com</td><td>تنزيل تحديث أو إصدار سابق اخترته، وبيئة تشغيل ComfyUI (Comfy-Org/ComfyUI)، وأوزان Real-ESRGAN وSwinIR وFBCNN وSCUNet، وReal-ESRGAN ncnn Vulkan</td><td>بعد تأكيدك للتنزيل فقط</td><td>نعم: لا تؤكد التنزيل؛ محرك المعالج (CPU) لا يحتاج إلى أي تنزيل</td></tr>
+<tr><td>github.com وobjects.githubusercontent.com وrelease-assets.githubusercontent.com</td><td>تنزيل تحديث أو إصدار سابق اخترته، وبيئة تشغيل ComfyUI (Comfy-Org/ComfyUI)، وأوزان Real-ESRGAN وSwinIR وFBCNN وSCUNet، وReal-ESRGAN ncnn Vulkan، وstable-diffusion.cpp</td><td>بعد تأكيدك للتنزيل فقط</td><td>نعم: لا تؤكد التنزيل؛ محرك المعالج (CPU) لا يحتاج إلى أي تنزيل</td></tr>
 <tr><td>raw.githubusercontent.com (المستودع ylchen333/ComfyUI-VOSR2)</td><td>تنزيل ملفات الكود المصدري لعقدة VOSR 2.0 (نحو 110 KB، بإيداع وبصمة SHA-256 مثبتين)</td><td>أثناء تثبيت بيئة الذكاء الاصطناعي الذي أكدته، أو عند &quot;إصلاح&quot; تبدؤه أنت، إذا لم تكن نسخة من العقدة موجودة على جهازك</td><td>نعم: لا تثبّت بيئة الذكاء الاصطناعي</td></tr>
-<tr><td>huggingface.co وخوادم التنزيل التابعة له (*.hf.co)</td><td>نموذج FLUX.2 [klein] 4B ومصنّف الأمان لـ&quot;التعديل بالذكاء الاصطناعي&quot;، وملفات نموذج VOSR 2.0 (CSWRY/VOSR) التي ينزّلها التطبيق عند أول استخدام، وأوزان BiRefNet وBiRefNet HR-matting وViTMatte وSAM 2.1</td><td>بعد تأكيدك لتثبيت &quot;التعديل بالذكاء الاصطناعي&quot; أو لأول استخدام لـ VOSR أو لتنزيل النموذج فقط</td><td>نعم: لا تثبّت &quot;التعديل بالذكاء الاصطناعي&quot; ولا تستخدم هذه المحركات</td></tr>
+<tr><td>huggingface.co وخوادم التنزيل التابعة له (*.hf.co)</td><td>نموذج FLUX.2 [klein] 4B ومصنّف الأمان لـ&quot;التعديل بالذكاء الاصطناعي&quot;، وملفات نموذج VOSR 2.0 (CSWRY/VOSR) التي ينزّلها التطبيق عند أول استخدام، وأوزان BiRefNet وBiRefNet HR-matting وViTMatte وSAM 2.1 وDepth Anything 3 وPP-OCRv6 وKandinsky ImageSR 2.0، وملفات Q4 من FLUX.2 [klein] وQwen3 للكروت التي تحتاجها</td><td>بعد تأكيدك لتثبيت &quot;التعديل بالذكاء الاصطناعي&quot; أو لأول استخدام لـ VOSR أو لتنزيل النموذج فقط</td><td>نعم: لا تثبّت &quot;التعديل بالذكاء الاصطناعي&quot; ولا تستخدم هذه المحركات</td></tr>
 <tr><td>drive.usercontent.google.com ‏(Google Drive)</td><td>أوزان NAFNet من الرابط الذي ينشره مؤلفوه</td><td>بعد تأكيدك للتنزيل فقط</td><td>نعم: لا تثبّت NAFNet</td></tr>
 <tr><td>files.pythonhosted.org (PyPI)</td><td>خمس حزم Python يحتاجها &quot;التعديل بالذكاء الاصطناعي&quot;</td><td>أثناء التثبيت الذي أكدته</td><td>نعم: لا تثبّت &quot;التعديل بالذكاء الاصطناعي&quot;</td></tr>
 </tbody></table></div>
@@ -173,7 +177,7 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 </li>
 <li><strong>بيانات التطبيق</strong>: في <code>%LOCALAPPDATA%\ZLM\PhotoAI</code>:
 <ul>
-<li><code>engines.json</code>: نتائج اختبار المحركات، وذاكرة فحص العتاد، وسجل التحديثات، وحالة التشغيل؛
+<li><code>engines.json</code>: نتائج اختبار المحركات، وذاكرة فحص العتاد، وسجل التحديثات، وحالة التشغيل، ووقت كل محرك وأخطاؤه على جهازك ما دام خيار &quot;التعلم من هذا الجهاز&quot; مفعّلًا (دون صور أو أسماء ملفات أو أوصاف). ويمكنك إيقافه ومسح ما تعلمه من الإعدادات › الأداء؛
 </li>
 <li><code>engines\</code> و<code>shared-models\</code>: بيئات التشغيل والنماذج التي نزّلتها؛
 </li>
@@ -186,9 +190,9 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 <li><code>cache\</code> (30 يومًا أو 512 MB كحد أقصى)، و<code>temp\</code>، و<code>engine-io\</code>، و<code>downloads\</code> (التنزيلات غير المكتملة)، و<code>updates\</code> (نسخ ملفات التثبيت للرجوع إلى إصدار سابق).
 </li></ul>
 </li>
-<li>للتحقق من التوافق يقرأ التطبيق محليًا بيانات كرت الشاشة وتعريفه والذاكرة وإصدار Windows. تظهر هذه البيانات في &quot;تقرير النظام&quot; ولا تُرسل إلى أي جهة، وإذا نسخت التقرير وشاركته فأنت من يقرر ما يُشارَك.
+<li>للتحقق من التوافق يقرأ التطبيق محليًا بيانات كرت الشاشة وتعريفه والذاكرة وإصدار Windows. تظهر هذه البيانات في &quot;تقرير النظام&quot; ولا تُرسل إلى أي جهة، وإذا نسخت التقرير وشاركته فأنت من يقرر ما يُشارَك. ولا يحتوي تقرير &quot;تشخيص جهازي&quot; على صور أو أوصاف أو أسماء أو مجلدات، ولا يُحفظ إلا في المكان الذي تختاره.
 </li>
-<li>للتأكد من أن محرك الذكاء الاصطناعي هو المحرك الذي اخترته، يقرأ التطبيق محليًا البرنامج الذي يجيب على منفذه (8190) ومن يستطيع تعديل مجلد المحرك، دون أن يغيّر أو يرسل أي شيء.
+<li>للتأكد من أن محرك الذكاء الاصطناعي هو المحرك الذي اخترته، يقرأ التطبيق محليًا البرنامج الذي يجيب على منفذه ومن يستطيع تعديل مجلد المحرك، دون أن يغيّر أو يرسل أي شيء.
 </li></ul>
 <h2>5. حذف بياناتك</h2>
 <ul>
@@ -202,7 +206,7 @@ code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;
 <p>لا قياسات عن بُعد، ولا تقارير أعطال تُرسل تلقائيًا، ولا إعلانات، ولا بيع للبيانات، ولا خدمة تعمل في الخلفية، ولا تشغيل تلقائي مع Windows، ولا تغيير لإعدادات Windows، ولا وصول إلى بيانات المتصفحات.</p>
 <h2>7. حقوقك والتواصل</h2>
 <p>لأن ZLM Software لا تستقبل بياناتك، فلا يوجد لديها عادةً ما تحتفظ به عنك للاطلاع عليه أو تصحيحه أو حذفه. لأي سؤال عن الخصوصية: <a href="https://github.com/z3yim/ZLM-Photo-AI/issues" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Photo-AI/issues</a> (لا تنشر بيانات خاصة هناك). البلاغات الأمنية: <a href="https://github.com/z3yim/ZLM-Photo-AI/security/policy" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Photo-AI/security/policy</a></p>
-<p>ZLM Photo AI • إصدار الشروط 1.3 • Copyright © 2026 ZLM Software</p>
+<p>ZLM Photo AI • إصدار الشروط 1.4 • Copyright © 2026 ZLM Software</p>
 </article>
 </body>
 </html>
