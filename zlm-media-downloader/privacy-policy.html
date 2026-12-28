@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>ZLM Media Downloader — Privacy Policy · سياسة الخصوصية</title>
+<style>
+:root{color-scheme:light dark;--bg:#F4F5F9;--card:#FFFFFF;--text:#1B1C24;--muted:#5A5C6B;--line:#DEDFE8;--accent:#5B3FD6}
+@media (prefers-color-scheme:dark){:root{--bg:#0E0F15;--card:#15161E;--text:#ECEDF3;--muted:#A3A5B5;--line:#2A2B37;--accent:#9378FF}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI Variable Text","Segoe UI",Tahoma,Arial,sans-serif}
+nav{max-width:860px;margin:0 auto;padding:20px 20px 0;display:flex;gap:16px;justify-content:flex-end}
+nav a{color:var(--accent);font-weight:600}
+article{max-width:860px;margin:16px auto 32px;padding:28px 32px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+h1{font-size:1.6em;line-height:1.3;margin:0 0 8px}
+h2{font-size:1.15em;margin:28px 0 6px}
+p,ul{margin:6px 0}
+ul{padding-inline-start:24px}
+a{color:var(--accent);overflow-wrap:anywhere}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em}
+.meta{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><a href="#en" hreflang="en">English</a><a href="#ar" hreflang="ar" lang="ar">العربية</a></nav>
+<article id="en" lang="en" dir="ltr">
+<h1>ZLM Media Downloader — Privacy Policy</h1>
+<p class="meta">Version 1.4 · Effective 2026-12-28</p>
+<p class="meta">Copyright © 2026 ZLM Software</p>
+<p>This policy explains what ZLM Media Downloader (&quot;the app&quot;) does with data. It describes what the app&#x27;s code does in this version. It was checked against the code before release.</p>
+<h2>1. In short</h2>
+<ul>
+<li>No account, no ads, no analytics, no telemetry and no crash reports. The app sends nothing to ZLM Software.</li>
+<li>ZLM Software runs no servers for the app and receives no personal data from it.</li>
+<li>The app connects only to GitHub (for engines and app updates) and to the websites of the links you choose to download. If you choose to sign in to a site inside the app, Microsoft Edge WebView2 (part of Windows) shows that site&#x27;s page.</li>
+<li>Your settings and the app&#x27;s working files stay on your PC.</li>
+</ul>
+<h2>2. Network connections</h2>
+<p>Each connection below sends your IP address and normal web request details (such as the requested address and a &quot;user agent&quot; text that names the program). Under Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data, an IP address can be personal data. The servers below are run by other companies, may be located outside the United Arab Emirates, and handle that data under their own privacy policies.</p>
+<p><strong>Engine install and update (GitHub)</strong></p>
+<ul>
+<li>What: the app asks api.github.com for the latest release of yt-dlp (github.com/yt-dlp/yt-dlp, or yt-dlp/yt-dlp-nightly-builds if you turned on nightly builds), FFmpeg/FFprobe (github.com/yt-dlp/FFmpeg-Builds) and Deno (github.com/denoland/deno), and downloads the file, its published checksums and yt-dlp&#x27;s signature from github.com and GitHub&#x27;s download servers. The user agent sent is &quot;ZLM-Media-Downloader&quot;.</li>
+<li>When: at start-up if an engine is missing or damaged; at most once a day, when no download is running, to look for updates of each engine (a new FFmpeg is downloaded at most once in 7 days; if GitHub cannot be reached, the app tries that engine again after 1 hour, then after longer and longer pauses); when a website has changed so that yt-dlp can no longer read it, or refuses yt-dlp, at most once an hour; and when you choose &quot;Update and repair&quot; in Settings. The first three happen only while &quot;Check engines for updates automatically&quot; is on (it is on by default).</li>
+<li>Can it be turned off: yes. In Settings, under &quot;Download engines&quot;, turn off &quot;Check engines for updates automatically&quot;. The app then does not check for, download or install engines by itself, not even a missing one. It connects for engines only when you choose &quot;Update and repair&quot; in Settings, or &quot;Try again&quot; on the start screen that appears when an engine is missing. The engines are needed for downloading.</li>
+<li>GitHub&#x27;s privacy statement: <a dir="ltr" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a></li>
+</ul>
+<p><strong>App updates (GitHub)</strong></p>
+<ul>
+<li>What: the app asks api.github.com for the latest release of github.com/z3yim/ZLM-Media-Downloader. If a newer version exists and you agree, it downloads the installer and its signature file from github.com and runs the installer only after checking its SHA-256 checksum and the ZLM Software signature.</li>
+<li>When: only when you choose &quot;Check for updates&quot; in Settings. The app does not check for app updates on its own.</li>
+<li>Can it be turned off: yes, simply do not use &quot;Check for updates&quot;.</li>
+</ul>
+<p><strong>The links you download</strong></p>
+<ul>
+<li>What: when you paste or open a link, yt-dlp (helped by Deno for YouTube) connects to that website and its content servers to read the media details and download the files you choose. The app also loads the preview picture (thumbnail) from the site&#x27;s image server, for example i.ytimg.com for YouTube, and keeps it in its cache folder until the app closes. Photos of an Instagram post are read the same way, and the app itself downloads the ones you choose from Instagram&#x27;s image servers (cdninstagram.com and fbcdn.net).</li>
+<li>Who receives it: the website of the link, for example YouTube (Google), TikTok, Facebook or Instagram (Meta), or another site supported by yt-dlp. That website sees your IP address and the request, as it would in a browser, and may apply its own tracking and terms.</li>
+<li>When: only for links you paste or open yourself, or links found by the optional clipboard watch (see below).</li>
+<li>Privacy policies: Google and YouTube <a dir="ltr" href="https://policies.google.com/privacy" rel="noopener noreferrer">https://policies.google.com/privacy</a> · TikTok <a dir="ltr" href="https://www.tiktok.com/legal/privacy-policy" rel="noopener noreferrer">https://www.tiktok.com/legal/privacy-policy</a> · Meta (Facebook) <a dir="ltr" href="https://www.facebook.com/privacy/policy" rel="noopener noreferrer">https://www.facebook.com/privacy/policy</a> · Instagram <a dir="ltr" href="https://privacycenter.instagram.com/policy" rel="noopener noreferrer">https://privacycenter.instagram.com/policy</a> · for any other site, see that site&#x27;s own policy.</li>
+</ul>
+<p><strong>Proxy (optional)</strong></p>
+<p>If you enter a proxy in Settings, Advanced, yt-dlp, preview pictures and photo downloads go through that proxy, and the proxy operator can see that traffic. No proxy is set by default.</p>
+<h2>3. Sign-ins (only if you choose to)</h2>
+<p>Some content is available only when signed in, and some sites ask for it before they answer at all. Links are first read without any account. Only if the site asks for a sign-in does the app offer one, in two ways.</p>
+<p><strong>Signing in inside the app</strong></p>
+<ul>
+<li>The app opens the site&#x27;s own sign-in page in a separate window, shown by Microsoft Edge WebView2 (part of Windows). You type your password on that page: it goes to the site, and the app neither sees nor keeps it. The app looks only for the name of the cookie that shows the sign-in worked.</li>
+<li>The sign-in is kept in a browser profile of its own, in the app&#x27;s data folder (signin, one folder per site). Windows encrypts its cookies for your Windows account. The app never writes them out as text, logs them, or sends them anywhere.</li>
+<li>yt-dlp sends the cookies of that site to that site only, and only after it asked for a sign-in since the app was started. The sites then know which account is downloading, under their own terms and privacy policies.</li>
+<li>It is kept until you choose &quot;Sign out&quot; in Settings, under &quot;Sign-ins&quot;, which deletes the folder, or until you remove the app&#x27;s data.</li>
+<li>WebView2 is made by Microsoft. While the sign-in window is open it may check addresses with Microsoft Defender SmartScreen and send Microsoft diagnostic data as your Windows settings allow. The app turns its crash reports off. <a dir="ltr" href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer">https://privacy.microsoft.com/privacystatement</a></li>
+</ul>
+<p><strong>Using a browser&#x27;s sign-in</strong></p>
+<ul>
+<li>Nothing is read until you pick a browser and choose &quot;Allow for this download&quot;.</li>
+<li>After you allow it, yt-dlp reads, read-only, the cookies stored by that browser and sends the cookies of the link&#x27;s website to that website only, as your browser would. The permission applies to that link only and ends when you paste another link.</li>
+<li>The app does not save, copy, log or export these cookies, and it never deletes or changes browser data.</li>
+<li>Use this only with your own browser and account.</li>
+</ul>
+<h2>4. Clipboard watch (off by default)</h2>
+<p>If you turn on &quot;Detect copied links automatically&quot;, the app reads text you copy while it runs, on your PC only. It uses only links to the supported sites and keeps nothing else. When it finds such a link it may read its details from the website, as described in section 2.</p>
+<h2>5. What is stored on your PC</h2>
+<p>All app data is in one folder: %LOCALAPPDATA%\ZLM Media Downloader (a test copy may use another folder set by the ZLM_DATA_DIR variable).</p>
+<ul>
+<li>settings.json: your settings, such as language, theme, download folder, formats, proxy if you set one, the size and position of the window, and the version and time you accepted these terms (legal_accepted_version and legal_accepted_at). It contains no passwords or cookies. settings.json.bak is the same file as it was before the last change, used if settings.json gets damaged.</li>
+<li>signin: the sign-ins you made inside the app, if any, one folder per site (see section 3).</li>
+<li>engines: the installed yt-dlp, FFmpeg/FFprobe and Deno, plus the previous version of each for rollback.</li>
+<li>logs: a daily log of what the app did, with passwords, tokens and cookies masked. Logs are deleted when the app closes and again at the next start.</li>
+<li>cache and temp: thumbnails, yt-dlp&#x27;s cache, unfinished downloads, downloaded update installers, and the media details yt-dlp read for a link you download (so the download does not read the website again; never kept when a sign-in was used). They are deleted when the app closes and again at the next start.</li>
+<li>Download list: the list of downloads is kept in memory for the current session only and is not saved to disk. A history database left by version 1.0 (zlm.db) is deleted.</li>
+<li>Your downloads: saved in the folder you choose (by default Downloads\ZLM). If enabled, the title, details and cover picture from the website are written into the file. The app never deletes your finished downloads.</li>
+</ul>
+<h2>6. Your choices and rights</h2>
+<ul>
+<li>All data the app stores is on your PC and under your control. You can delete it by deleting the folder above. The uninstaller asks whether to delete it (the default is to keep it).</li>
+<li>Because ZLM Software receives no personal data from the app, it holds nothing it could show, correct or delete for you. For data held by GitHub or by a website you download from, contact that company or use the tools it provides.</li>
+<li>You can contact the competent authorities about data protection at any time.</li>
+</ul>
+<h2>7. Children</h2>
+<p>The app is not directed at children. Children should use it only with a parent&#x27;s or guardian&#x27;s supervision and only within the age limits of the platforms they use.</p>
+<h2>8. Changes</h2>
+<p>When the app&#x27;s data handling changes, this policy is updated with a new version number and date, and the current version is always in the app under Settings, Legal. Changes that affect your rights raise the major version, and the app asks you to accept them again.</p>
+<h2>9. Contact</h2>
+<p>Questions about privacy: open an issue at <a dir="ltr" href="https://github.com/z3yim/ZLM-Media-Downloader/issues" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Media-Downloader/issues</a> (issues are public, so do not post personal details). Security problems: follow the security policy at <a dir="ltr" href="https://github.com/z3yim/.github/blob/main/SECURITY.md" rel="noopener noreferrer">https://github.com/z3yim/.github/blob/main/SECURITY.md</a>.</p>
+</article>
+<article id="ar" lang="ar" dir="rtl">
+<h1>ZLM Media Downloader — سياسة الخصوصية</h1>
+<p class="meta">الإصدار 1.4 · تاريخ السريان 2026-12-28</p>
+<p class="meta">Copyright © 2026 ZLM Software</p>
+<p>توضح هذه السياسة ما يفعله تطبيق ZLM Media Downloader (&quot;التطبيق&quot;) بالبيانات. وهي تصف ما تفعله شيفرة هذا الإصدار فعلًا، وقد رُوجعت على الشيفرة قبل الإصدار.</p>
+<h2>1. باختصار</h2>
+<ul>
+<li>لا حساب، ولا إعلانات، ولا تحليلات، ولا قياس عن بُعد (telemetry)، ولا تقارير أعطال. ولا يرسل التطبيق شيئًا إلى ZLM Software.</li>
+<li>لا تشغّل ZLM Software أي خوادم للتطبيق، ولا تتلقى منه أي بيانات شخصية.</li>
+<li>لا يتصل التطبيق إلا بـ GitHub (للمحركات وتحديثات التطبيق) وبمواقع الروابط التي تختار تنزيلها. وإن اخترت تسجيل الدخول إلى موقع من داخل التطبيق، يعرض Microsoft Edge WebView2 (وهو جزء من Windows) صفحة ذلك الموقع.</li>
+<li>تبقى إعداداتك وملفات عمل التطبيق على حاسوبك.</li>
+</ul>
+<h2>2. الاتصالات الشبكية</h2>
+<p>كل اتصال مما يلي يرسل عنوان IP الخاص بك وتفاصيل طلب الويب المعتادة (مثل العنوان المطلوب ونص &quot;وكيل المستخدم&quot; الذي يسمّي البرنامج). وبموجب المرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن حماية البيانات الشخصية، قد يُعدّ عنوان IP بيانات شخصية. والخوادم التالية تديرها شركات أخرى، وقد تقع خارج دولة الإمارات العربية المتحدة، وتعالج تلك البيانات وفق سياسات الخصوصية الخاصة بها.</p>
+<p><strong>تثبيت المحركات وتحديثها (GitHub)</strong></p>
+<ul>
+<li>ما يحدث: يطلب التطبيق من api.github.com أحدث إصدار من yt-dlp (github.com/yt-dlp/yt-dlp، أو yt-dlp/yt-dlp-nightly-builds إن فعّلت الإصدارات الليلية)، وFFmpeg/FFprobe (github.com/yt-dlp/FFmpeg-Builds)، وDeno (github.com/denoland/deno)، ثم ينزّل الملف وبصماته المنشورة وتوقيع yt-dlp من github.com وخوادم التنزيل التابعة لـ GitHub. ووكيل المستخدم المرسَل هو &quot;ZLM-Media-Downloader&quot;.</li>
+<li>متى: عند التشغيل إذا كان أحد المحركات مفقودًا أو تالفًا؛ ومرة واحدة يوميًا على الأكثر، حين لا يجري أي تنزيل، للبحث عن تحديثات كل محرك (ولا يُنزَّل FFmpeg جديد أكثر من مرة كل 7 أيام؛ وإن تعذّر الوصول إلى GitHub، يعيد التطبيق المحاولة لذلك المحرك بعد ساعة، ثم بفواصل متزايدة)؛ وعندما يتغير موقع فلا يستطيع yt-dlp قراءته، أو يرفض الموقع yt-dlp، مرة كل ساعة على الأكثر؛ وحين تختار &quot;تحديث وإصلاح&quot; في الإعدادات. ولا تحدث الحالات الثلاث الأولى إلا إذا كان خيار &quot;التحقق من تحديثات المحركات تلقائيًا&quot; مفعّلًا (وهو مفعّل افتراضيًا).</li>
+<li>هل يمكن تعطيله: نعم. في الإعدادات، ضمن &quot;محركات التنزيل&quot;، أوقف خيار &quot;التحقق من تحديثات المحركات تلقائيًا&quot;. وعندها لا يتحقق التطبيق من المحركات ولا ينزّلها ولا يثبّتها من تلقاء نفسه، حتى المحرك المفقود. ولا يتصل من أجل المحركات إلا حين تختار &quot;تحديث وإصلاح&quot; في الإعدادات، أو &quot;إعادة المحاولة&quot; في شاشة البدء التي تظهر عند فقدان أحد المحركات. والمحركات لازمة للتنزيل.</li>
+<li>بيان الخصوصية لدى GitHub: <a dir="ltr" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a>&rlm;</li>
+</ul>
+<p><strong>تحديثات التطبيق (GitHub)</strong></p>
+<ul>
+<li>ما يحدث: يطلب التطبيق من api.github.com أحدث إصدار من github.com/z3yim/ZLM-Media-Downloader. فإن وُجد إصدار أحدث ووافقت، ينزّل المثبّت وملف توقيعه من github.com، ولا يشغّل المثبّت إلا بعد التحقق من بصمة SHA-256 وتوقيع ZLM Software.</li>
+<li>متى: فقط حين تختار &quot;التحقق من التحديثات&quot; في الإعدادات. ولا يتحقق التطبيق من تحديثاته من تلقاء نفسه.</li>
+<li>هل يمكن تعطيله: نعم، يكفي ألا تستخدم &quot;التحقق من التحديثات&quot;.</li>
+</ul>
+<p><strong>الروابط التي تنزّلها</strong></p>
+<ul>
+<li>ما يحدث: حين تلصق رابطًا أو تفتحه، يتصل yt-dlp (بمساعدة Deno في YouTube) بذلك الموقع وخوادم محتواه ليقرأ تفاصيل الوسائط وينزّل الملفات التي تختارها. ويجلب التطبيق أيضًا صورة المعاينة (الصورة المصغرة) من خادم الصور في الموقع، مثل i.ytimg.com في YouTube، ويحتفظ بها في مجلد الذاكرة المؤقتة حتى يُغلق التطبيق. وتُقرأ صور منشور Instagram بالطريقة نفسها، وينزّل التطبيق بنفسه ما تختاره منها من خوادم الصور لدى Instagram (cdninstagram.com وfbcdn.net).</li>
+<li>من يتلقى البيانات: موقع الرابط، مثل YouTube (Google) أو TikTok أو Facebook أو Instagram (Meta) أو أي موقع آخر يدعمه yt-dlp. ويرى ذلك الموقع عنوان IP الخاص بك والطلب، كما في المتصفح، وقد يطبّق تتبّعه وشروطه الخاصة.</li>
+<li>متى: فقط للروابط التي تلصقها أو تفتحها بنفسك، أو التي تكتشفها ميزة مراقبة الحافظة الاختيارية (انظر أدناه).</li>
+<li>سياسات الخصوصية: Google وYouTube <a dir="ltr" href="https://policies.google.com/privacy" rel="noopener noreferrer">https://policies.google.com/privacy</a>&rlm; · TikTok <a dir="ltr" href="https://www.tiktok.com/legal/privacy-policy" rel="noopener noreferrer">https://www.tiktok.com/legal/privacy-policy</a>&rlm; · Meta (Facebook) <a dir="ltr" href="https://www.facebook.com/privacy/policy" rel="noopener noreferrer">https://www.facebook.com/privacy/policy</a>&rlm; · Instagram <a dir="ltr" href="https://privacycenter.instagram.com/policy" rel="noopener noreferrer">https://privacycenter.instagram.com/policy</a>&rlm; · ولأي موقع آخر راجع سياسته الخاصة.</li>
+</ul>
+<p><strong>الوكيل Proxy (اختياري)</strong></p>
+<p>إن أدخلت وكيلًا في الإعدادات، ضمن الخيارات المتقدمة، تمرّ عبره اتصالات yt-dlp وصور المعاينة وتنزيلات الصور، ويستطيع مشغّل الوكيل رؤيتها. ولا يُضبط أي وكيل افتراضيًا.</p>
+<h2>3. تسجيل الدخول (باختيارك فقط)</h2>
+<p>بعض المحتوى لا يتاح إلا بعد تسجيل الدخول، وبعض المواقع يطلبه قبل أن يجيب أصلًا. تُقرأ الروابط أولًا دون أي حساب، ولا يعرض التطبيق تسجيل الدخول إلا إذا طلبه الموقع، وذلك بطريقتين.</p>
+<p><strong>تسجيل الدخول من داخل التطبيق</strong></p>
+<ul>
+<li>يفتح التطبيق صفحة تسجيل الدخول الخاصة بالموقع في نافذة منفصلة يعرضها Microsoft Edge WebView2 (وهو جزء من Windows). تكتب كلمة مرورك في تلك الصفحة فتصل إلى الموقع، ولا يراها التطبيق ولا يحفظها. ولا يبحث التطبيق إلا عن اسم ملف تعريف الارتباط الذي يدل على نجاح الدخول.</li>
+<li>يُحفظ تسجيل الدخول في ملف متصفح مستقل داخل مجلد بيانات التطبيق (signin، مجلد لكل موقع). ويشفّر Windows ملفات تعريف الارتباط فيه لحسابك على Windows. ولا يكتبها التطبيق نصًا مقروءًا ولا يسجّلها ولا يرسلها إلى أي مكان.</li>
+<li>يرسل yt-dlp ملفات ذلك الموقع إلى الموقع نفسه فقط، وفقط بعد أن يطلب الموقع تسجيل الدخول منذ تشغيل التطبيق. وعندها يعرف الموقع الحساب الذي ينزّل، وفق شروطه وسياسة خصوصيته.</li>
+<li>يبقى محفوظًا حتى تختار &quot;تسجيل الخروج&quot; في الإعدادات، ضمن &quot;تسجيلات الدخول&quot;، فيُحذف المجلد، أو حتى تزيل بيانات التطبيق.</li>
+<li>تصنع Microsoft مكوّن WebView2. وأثناء فتح نافذة تسجيل الدخول قد يتحقق من العناوين عبر Microsoft Defender SmartScreen، ويرسل إلى Microsoft بيانات تشخيصية بحسب إعدادات Windows لديك. ويعطّل التطبيق تقارير أعطاله. <a dir="ltr" href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer">https://privacy.microsoft.com/privacystatement</a>&rlm;</li>
+</ul>
+<p><strong>استخدام تسجيل الدخول من متصفح</strong></p>
+<ul>
+<li>لا يُقرأ شيء حتى تختار متصفحًا وتضغط &quot;السماح لهذا التحميل&quot;.</li>
+<li>بعد إذنك، يقرأ yt-dlp قراءةً فقط ملفات تعريف الارتباط المحفوظة في ذلك المتصفح، ولا يرسل ملفات موقع الرابط إلا إلى ذلك الموقع، كما يفعل متصفحك. ويقتصر الإذن على ذلك الرابط، وينتهي حين تلصق رابطًا آخر.</li>
+<li>لا يحفظ التطبيق ملفات تعريف الارتباط هذه ولا ينسخها ولا يسجّلها ولا يصدّرها، ولا يحذف بيانات المتصفح أو يعدّلها أبدًا.</li>
+<li>لا تستخدم هذا الخيار إلا مع متصفحك وحسابك أنت.</li>
+</ul>
+<h2>4. مراقبة الحافظة (معطلة افتراضيًا)</h2>
+<p>إن فعّلت &quot;اكتشاف الروابط المنسوخة تلقائيًا&quot;، يقرأ التطبيق النص الذي تنسخه أثناء تشغيله، على حاسوبك فقط. ولا يستخدم إلا روابط المواقع المدعومة، ولا يحتفظ بأي شيء آخر. وحين يجد رابطًا كهذا قد يقرأ تفاصيله من الموقع، كما ورد في القسم 2.</p>
+<h2>5. ما يُخزَّن على حاسوبك</h2>
+<p>كل بيانات التطبيق في مجلد واحد: <bdi dir="ltr">%LOCALAPPDATA%\ZLM Media Downloader</bdi> (وقد تستخدم نسخة الاختبار مجلدًا آخر يحدده المتغير ZLM_DATA_DIR).</p>
+<ul>
+<li>settings.json: إعداداتك، مثل اللغة والمظهر ومجلد التنزيل والصيغ والوكيل إن ضبطته، وحجم النافذة وموضعها، ورقم إصدار هذه الشروط ووقت قبولك لها (legal_accepted_version وlegal_accepted_at). ولا يحتوي على كلمات مرور أو ملفات تعريف ارتباط. والملف settings.json.bak نسخة منه قبل آخر تغيير، تُستخدم إذا تلف settings.json.</li>
+<li>signin: عمليات تسجيل الدخول التي أجريتها داخل التطبيق إن وُجدت، مجلد لكل موقع (انظر القسم 3).</li>
+<li>engines: المحركات المثبّتة yt-dlp وFFmpeg/FFprobe وDeno، مع الإصدار السابق من كل منها للرجوع إليه.</li>
+<li>logs: سجل يومي لما فعله التطبيق، تُخفى فيه كلمات المرور والرموز وملفات تعريف الارتباط. ويُحذف السجل عند إغلاق التطبيق ومرة أخرى عند التشغيل التالي.</li>
+<li>cache وtemp: الصور المصغرة، وذاكرة yt-dlp المؤقتة، والتنزيلات غير المكتملة، ومثبّتات التحديث المنزَّلة، وتفاصيل الوسائط التي قرأها yt-dlp للرابط الذي تنزّله (حتى لا يقرأ التنزيلُ الموقعَ مرة أخرى؛ ولا تُحفظ أبدًا إذا استُخدم تسجيل الدخول). وتُحذف عند إغلاق التطبيق ومرة أخرى عند التشغيل التالي.</li>
+<li>قائمة التنزيلات: تُحفظ في الذاكرة للجلسة الحالية فقط، ولا تُكتب على القرص. ويُحذف ملف السجل zlm.db الذي تركه الإصدار 1.0.</li>
+<li>تنزيلاتك: تُحفظ في المجلد الذي تختاره (افتراضيًا Downloads\ZLM). وإن كان الخيار مفعّلًا، يُكتب العنوان والتفاصيل وصورة الغلاف من الموقع داخل الملف. ولا يحذف التطبيق تنزيلاتك المكتملة أبدًا.</li>
+</ul>
+<h2>6. خياراتك وحقوقك</h2>
+<ul>
+<li>كل البيانات التي يخزّنها التطبيق موجودة على حاسوبك وتحت تصرفك، ويمكنك حذفها بحذف المجلد المذكور أعلاه. ويسألك برنامج الإزالة هل تريد حذفه (والخيار الافتراضي الإبقاء عليه).</li>
+<li>لأن ZLM Software لا تتلقى من التطبيق أي بيانات شخصية، فلا تحتفظ بشيء يمكنها أن تعرضه عليك أو تصححه أو تحذفه. أما البيانات لدى GitHub أو لدى موقع تنزّل منه، فتواصل مع تلك الشركة أو استخدم الأدوات التي توفرها.</li>
+<li>يمكنك التواصل مع الجهات المختصة بحماية البيانات في أي وقت.</li>
+</ul>
+<h2>7. الأطفال</h2>
+<p>التطبيق غير موجّه للأطفال. وينبغي ألا يستخدمه الأطفال إلا بإشراف أحد الوالدين أو ولي الأمر، وضمن حدود العمر التي تفرضها المنصات التي يستخدمونها.</p>
+<h2>8. التعديلات</h2>
+<p>حين تتغير طريقة تعامل التطبيق مع البيانات، تُحدَّث هذه السياسة برقم إصدار وتاريخ جديدين، والإصدار الحالي متاح دائمًا داخل التطبيق في الإعدادات، قسم المعلومات القانونية. والتعديلات التي تمس حقوقك ترفع الرقم الرئيسي للإصدار، ويطلب منك التطبيق قبولها من جديد.</p>
+<h2>9. التواصل</h2>
+<p>لأسئلة الخصوصية: افتح بلاغًا (issue) في <a dir="ltr" href="https://github.com/z3yim/ZLM-Media-Downloader/issues" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Media-Downloader/issues</a>&rlm; (البلاغات علنية، فلا تنشر فيها بيانات شخصية). ولمشكلات الأمان: اتبع سياسة الأمان في <a dir="ltr" href="https://github.com/z3yim/.github/blob/main/SECURITY.md" rel="noopener noreferrer">https://github.com/z3yim/.github/blob/main/SECURITY.md</a>&rlm;.</p>
+</article>
+</body>
+</html>
