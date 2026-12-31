@@ -12,5 +12,7 @@ Public pages of ZLM Software (GitHub Pages user site). Static HTML only: no scri
   Made by `ZLM_Photo_AI\build_tools\make_privacy_page.py` from `ZLM_Photo_AI\legal\{en,ar}\PRIVACY_POLICY.md`.
 - `zlm-media-downloader/privacy-policy.html`: ZLM Media Downloader privacy policy (English + Arabic). Generated: do not edit it here.
   Made by `ZLM Media Downloader\tools\make_privacy_page.py` from `ZLM Media Downloader\legal\{en,ar}\PRIVACY_POLICY.md`.
+- `zlm-audio-studio-ai/privacy-policy.html`: ZLM Audio Studio AI privacy policy (English + Arabic). Generated: do not edit it here.
+  Made by `ZLM_Audio_Studio_AI\work\tools\make_privacy_page.py` from `ZLM_Audio_Studio_AI\work\src\ZLM_Audio_Studio_AI\legal\{en,ar}\PRIVACY_POLICY.md`.
 
 Copyright © 2026 ZLM Software

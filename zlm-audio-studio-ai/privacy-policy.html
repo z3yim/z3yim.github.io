@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>ZLM Audio Studio AI — Privacy Policy · سياسة الخصوصية</title>
+<style>
+:root{color-scheme:light dark;--bg:#F4F5F9;--card:#FFFFFF;--text:#1B1C24;--muted:#5A5C6B;--line:#DEDFE8;--accent:#5B3FD6}
+@media (prefers-color-scheme:dark){:root{--bg:#0E0F15;--card:#15161E;--text:#ECEDF3;--muted:#A3A5B5;--line:#2A2B37;--accent:#9378FF}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI Variable Text","Segoe UI",Tahoma,Arial,sans-serif}
+nav{max-width:860px;margin:0 auto;padding:20px 20px 0;display:flex;gap:16px;justify-content:flex-end}
+nav a{color:var(--accent);font-weight:600}
+article{max-width:860px;margin:16px auto 32px;padding:28px 32px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+h1{font-size:1.6em;line-height:1.3;margin:0 0 8px}
+h2{font-size:1.15em;margin:28px 0 6px}
+p,ul{margin:6px 0}
+.table{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92em}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top;overflow-wrap:anywhere}
+ul{padding-inline-start:24px}
+a{color:var(--accent);overflow-wrap:anywhere}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;direction:ltr;unicode-bidi:isolate}
+.meta{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><a href="#en" hreflang="en">English</a><a href="#ar" hreflang="ar" lang="ar">العربية</a></nav>
+<article id="en" lang="en" dir="ltr">
+<h1>ZLM Audio Studio AI — Privacy Policy</h1>
+<p class="meta">Version 1.6 · Effective 2026-12-30 · Copyright © 2026 ZLM Software</p>
+<p>This policy describes what ZLM Audio Studio AI (&quot;the studio&quot;) does with data, based on a review of its source code for version 0.6.2 and later. ZLM Software does not run any server for the studio and receives no data from it.</p>
+<h2>1. Your audio stays on your computer</h2>
+<ul>
+<li>Audio you import, play, edit, separate, enhance, master or export is processed on your computer, by FFmpeg and by the AI engine (PyTorch, ONNX Runtime and audio-separator, and ZLM&#x27;s own program for Stem Fission) running locally on your CPU or graphics card.
+</li>
+<li>The studio has no function that uploads audio, projects, file names or results anywhere.
+</li>
+<li>There is no account, sign-in, advertising, analytics, usage tracking, crash reporting to ZLM Software or device identifier.
+</li>
+<li>Accepting or declining these terms is stored only on your computer; nothing is sent.
+</li></ul>
+<h2>2. Network connections</h2>
+<p>Each connection sends the normal data of an HTTPS request: your IP address, the time, and a software identifier (user agent). Your audio is never included. The hosts below may be outside the United Arab Emirates and process this data under their own privacy policies. An IP address can be personal data (Federal Decree-Law No. 45 of 2021, Art. 1).</p>
+<div class="table"><table><thead><tr><th scope="col">When</th><th scope="col">Destination</th><th scope="col">Why</th><th scope="col">What it sees</th><th scope="col">Can you turn it off?</th></tr></thead><tbody>
+<tr><td>At start-up, if &quot;Check automatically at startup&quot; is on (default), and when you click Check for updates</td><td><code>api.github.com</code> (GitHub, Inc.)</td><td>Reads the latest public release of z3yim/ZLM-Audio-Studio-AI</td><td>IP address, user agent <code>ZLM-Audio-Studio-Updater</code></td><td>Yes: Help → Check for updates → untick &quot;Check automatically at startup&quot;</td></tr>
+<tr><td>Only when you click Download update</td><td><code>github.com</code>, <code>*.githubusercontent.com</code> (GitHub)</td><td>Downloads the update package and its ZLM signature</td><td>IP address, user agent</td><td>Yes: do not download</td></tr>
+<tr><td>The first time you use an AI model that is not yet in the Models folder</td><td><code>github.com</code>, <code>raw.githubusercontent.com</code>, <code>*.githubusercontent.com</code> (GitHub: model repositories of the UVR project and of audio-separator, and the Music-Source-Separation-Training releases of ZFTurbo), <code>dl.fbaipublicfiles.com</code> (Meta, Demucs models) and <code>huggingface.co</code> with its download servers <code>*.hf.co</code> (Hugging Face, Inc.: the authors&#x27; repositories of two models)</td><td>Downloads the model file and its metadata; the file is checked against its published SHA-256. Third-Party Licenses names the host tried first for each model (the UVR project, Meta, the author&#x27;s Hugging Face repository, ZFTurbo&#x27;s releases or the audio-separator re-host) and the fallback</td><td>IP address, user agent of the Python <code>requests</code> library, name of the requested model file</td><td>Yes: use only models already downloaded. Once all files of a model are present, it runs offline</td></tr>
+<tr><td>The first time you separate with &quot;2 stems • Stem Fission&quot;, after you agree in a dialog that states the size, if no ZLM app on this PC has the files yet; and again only if they are damaged, deleted or replaced by a new version</td><td><code>huggingface.co</code> with its download servers <code>*.hf.co</code> (Hugging Face, Inc.: Meta&#x27;s repository <code>facebook/stem-fission</code>), and <code>github.com</code> with <code>*.githubusercontent.com</code> (GitHub: the releases of z3yim/ZLM-Audio-Studio-AI)</td><td>Downloads the model files from Meta and ZLM&#x27;s engine program; every file is checked against its fixed SHA-256</td><td>IP address, user agent <code>ZLM-Audio-Studio</code>, name of the requested file</td><td>Yes: choose Cancel, or use another engine. Once downloaded, it runs offline</td></tr>
+<tr><td>Only while the Windows setup program installs or repairs the studio</td><td>Microsoft WinGet (Python 3.11, FFmpeg build by Gyan, Visual C++ Redistributable, only when missing and only after you agree to their licences in setup), <code>pypi.org</code> and <code>files.pythonhosted.org</code> (Python Package Index; diffq-fixed only after you agree to its licence in setup), <code>download.pytorch.org</code> (PyTorch). The Read agreement buttons in setup open the publisher&#x27;s licence page in your web browser</td><td>Installs the runtime the studio needs</td><td>IP address; WinGet and pip send their own user agents, which include Windows and Python version details</td><td>Yes: choose No in setup&#x27;s licence prompt (nothing is installed), do not run setup, or install these components yourself beforehand. If you decline the NVIDIA CUDA EULA, setup installs the CPU build of PyTorch instead</td></tr>
+</tbody></table></div>
+<p><strong>Media on other computers.</strong> If a project refers to audio on another computer (a network path such as <code>\\server\share</code>), the studio asks before it opens it. Opening it makes Windows connect to that computer, which may receive your Windows sign-in (NTLM). If you choose Keep offline, nothing connects and those clips stay offline until you relink them.</p>
+<p>The studio also runs <code>nvidia-smi</code> locally to read GPU type, load, temperature and memory for the GPU monitor. This stays on your computer.</p>
+<p><strong>ONNX Runtime and Windows diagnostics.</strong> The AI engine loads Microsoft ONNX Runtime. Its Windows build can write diagnostic trace events through Windows event tracing (TraceLogging). The studio does not collect or send these events; Windows handles them according to your Windows diagnostic data settings (Settings → Privacy &amp; security → Diagnostics &amp; feedback).</p>
+<p>Privacy policies of these parties:</p>
+<ul>
+<li>GitHub: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a>
+</li>
+<li>Meta: <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer">https://www.facebook.com/privacy/policy/</a>
+</li>
+<li>Hugging Face: <a href="https://huggingface.co/privacy" rel="noopener noreferrer">https://huggingface.co/privacy</a>
+</li>
+<li>Microsoft (WinGet, Visual C++, ONNX Runtime, Windows): <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer">https://privacy.microsoft.com/privacystatement</a>
+</li>
+<li>Python Software Foundation (PyPI): <a href="https://policies.python.org/pypi.org/Privacy-Notice/" rel="noopener noreferrer">https://policies.python.org/pypi.org/Privacy-Notice/</a>
+</li>
+<li>PyTorch / Linux Foundation: <a href="https://www.linuxfoundation.org/legal/privacy-policy" rel="noopener noreferrer">https://www.linuxfoundation.org/legal/privacy-policy</a>
+</li></ul>
+<h2>3. What is stored on your computer</h2>
+<p>Everything is stored under your Windows user account; nothing is shared with other users or sent out.</p>
+<ul>
+<li><code>%LOCALAPPDATA%\ZLM Software\Audio Studio AI\</code>, or <code>ZLM Software\Audio Studio AI\</code> inside the folder you chose in setup
+<ul>
+<li><code>App\</code> program versions and the launcher pointer; <code>runtime\</code> Python and libraries; <code>Models\</code> downloaded AI models.
+</li>
+<li><code>UserData\Stems\</code> and <code>UserData\Enhanced\</code> AI separation and enhancement results. Separation results are work files: when the studio closes, those that no saved project and no other recovery snapshot uses are deleted; after a crash, at the next start. Export a track to keep it.
+</li>
+<li><code>UserData\Recovery.zlmaudio</code> and <code>UserData\RecoverySessions\</code> automatic recovery snapshots of the open timeline (clip settings and paths to your audio files).
+</li>
+<li><code>UserData\projects.json</code> an index of where your saved projects are, so AI results they use are never cleaned; <code>UserData\storage.json</code> storage settings.
+</li>
+<li><code>Cache\</code> waveforms, playback and preview data that can be regenerated.
+</li>
+<li><code>Logs\</code> start-up, crash and setup logs. They can contain file paths and error messages and are size-limited.
+</li></ul>
+</li>
+<li><code>%LOCALAPPDATA%\ZLM Software\Shared Engines\</code> the Stem Fission model and engine, one copy for all ZLM apps, with a list of the ZLM apps that use it (app name and version only). <code>%LOCALAPPDATA%\ZLM Software\Engine Downloads\</code> holds an unfinished download, so it can go on later.
+</li>
+<li>Windows registry <code>HKEY_CURRENT_USER\Software\ZLM Software\Audio Studio AI</code>: language, theme, update preference, the last folder you imported audio from, the model notices you agreed to, and <code>legal_accepted_version</code> / <code>legal_accepted_at</code> (the terms version you accepted and when).
+</li>
+<li>Projects (<code>.zlmaudio</code>) and exports are saved where you choose. Projects store paths to your audio files, not copies.
+</li>
+<li>Temporary working files in the Windows temporary folder, removed after each task or by automatic cleanup.
+</li></ul>
+<p>Automatic cleanup (Settings → Storage Management) removes only regenerable cache, leftovers of failed tasks, old program versions, AI results that no known project or recovery snapshot uses, and the model files of the removed MDX-Net and Mel-Band RoFormer separation engines. It never deletes your source audio, exports, saved projects, other models or the runtime.</p>
+<h2>4. What the studio does not do</h2>
+<p>No tracking, profiling, selling or sharing of data. No access to browser data, contacts, camera or microphone recording. No changes to Windows settings. The studio runs with normal user rights.</p>
+<h2>5. Deleting your data</h2>
+<p>Uninstalling (Windows Settings → Apps) removes shortcuts and the app registration but keeps models, projects, settings and versions so a reinstall can reuse them. The shared Stem Fission files are deleted with the last ZLM app that uses them and are kept while another one does. To delete everything, after uninstalling delete the installation folder (<code>%LOCALAPPDATA%\ZLM Software\Audio Studio AI</code>, unless you chose another folder in setup) and the registry key <code>HKEY_CURRENT_USER\Software\ZLM Software\Audio Studio AI</code>, the folder <code>%LOCALAPPDATA%\ZLM Software\Engine Downloads</code> if it is there, and delete any projects and exports you saved elsewhere. Python, FFmpeg and the Visual C++ Redistributable installed by setup can be removed separately in Windows Settings → Apps.</p>
+<h2>6. Your rights and contact</h2>
+<p>Because ZLM Software does not receive your data, there is nothing held by us to access, correct or delete. Requests about data held by GitHub, Meta, Hugging Face, Microsoft, the Python Software Foundation or PyTorch go to them. Questions about this policy: <a href="https://github.com/z3yim/ZLM-Audio-Studio-AI/issues" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Audio-Studio-AI/issues</a>. Security reports: <a href="https://github.com/z3yim/ZLM-Audio-Studio-AI/security/policy" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Audio-Studio-AI/security/policy</a>.</p>
+<h2>7. Changes</h2>
+<p>If the studio&#x27;s data handling changes, this policy is updated with a new version and date in the same release.</p>
+</article>
+<article id="ar" lang="ar" dir="rtl">
+<h1>ZLM Audio Studio AI — سياسة الخصوصية</h1>
+<p class="meta">الإصدار 1.6 · تاريخ السريان 30 ديسمبر 2026 · Copyright © 2026 ZLM Software</p>
+<p>تصف هذه السياسة ما يفعله ZLM Audio Studio AI (&quot;الاستوديو&quot;) بالبيانات، استنادًا إلى مراجعة شيفرته المصدرية للإصدار 0.6.2 وما بعده. لا تشغّل ZLM Software أي خادم للاستوديو، ولا تتلقى منه أي بيانات.</p>
+<h2>1. صوتك يبقى على جهازك</h2>
+<ul>
+<li>الصوت الذي تستورده أو تشغّله أو تحرّره أو تفصله أو تحسّنه أو تعالجه بالماسترنج أو تصدّره يُعالَج على جهازك، بواسطة FFmpeg ومحرك الذكاء الاصطناعي (PyTorch وONNX Runtime وaudio-separator، وبرنامج ZLM الخاص بمحرك Stem Fission) الذي يعمل محليًا على المعالج أو بطاقة الرسوميات.
+</li>
+<li>لا يحتوي الاستوديو على أي وظيفة ترفع الصوت أو المشاريع أو أسماء الملفات أو النتائج إلى أي مكان.
+</li>
+<li>لا يوجد حساب ولا تسجيل دخول ولا إعلانات ولا تحليلات ولا تتبع للاستخدام ولا إرسال لتقارير الأعطال إلى ZLM Software ولا معرّف للجهاز.
+</li>
+<li>تُحفظ موافقتك على هذه الشروط أو رفضها على جهازك فقط، ولا يُرسل أي شيء.
+</li></ul>
+<h2>2. الاتصالات الشبكية</h2>
+<p>يرسل كل اتصال البيانات المعتادة لأي طلب HTTPS: عنوان IP الخاص بك، والوقت، ومعرّف البرنامج (User-Agent). ولا يتضمن صوتك أبدًا. قد تكون الجهات المذكورة أدناه خارج دولة الإمارات، وتعالج هذه البيانات وفق سياسات الخصوصية الخاصة بها. وقد يُعد عنوان IP من البيانات الشخصية (المرسوم بقانون اتحادي رقم 45 لسنة 2021، المادة 1).</p>
+<div class="table"><table><thead><tr><th scope="col">متى</th><th scope="col">الوجهة</th><th scope="col">السبب</th><th scope="col">ما تراه الجهة</th><th scope="col">هل يمكن إيقافه؟</th></tr></thead><tbody>
+<tr><td>عند بدء التشغيل إذا كان خيار &quot;التحقق تلقائياً عند التشغيل&quot; مفعّلًا (الافتراضي)، وعند الضغط على &quot;التحقق من التحديثات&quot;</td><td><code>api.github.com</code> (شركة GitHub)</td><td>قراءة أحدث إصدار عام من z3yim/ZLM-Audio-Studio-AI</td><td>عنوان IP، ومعرّف البرنامج <code>ZLM-Audio-Studio-Updater</code></td><td>نعم: المساعدة ← التحقق من التحديثات ← ألغِ تحديد &quot;التحقق تلقائياً عند التشغيل&quot;</td></tr>
+<tr><td>فقط عند الضغط على &quot;تنزيل التحديث&quot;</td><td><code>github.com</code> و<code>*.githubusercontent.com</code> (GitHub)</td><td>تنزيل حزمة التحديث وتوقيع ZLM الخاص بها</td><td>عنوان IP، ومعرّف البرنامج</td><td>نعم: لا تنزّل التحديث</td></tr>
+<tr><td>عند أول استخدام لنموذج ذكاء اصطناعي غير موجود بعد في مجلد Models</td><td><code>github.com</code> و<code>raw.githubusercontent.com</code> و<code>*.githubusercontent.com</code> (GitHub: مستودعات نماذج مشروع UVR ومكتبة audio-separator، وإصدارات Music-Source-Separation-Training لدى ZFTurbo)، و<code>dl.fbaipublicfiles.com</code> (شركة Meta، نماذج Demucs)، و<code>huggingface.co</code> مع خوادم التنزيل <code>*.hf.co</code> (شركة Hugging Face: مستودعات مؤلفي نموذجين)</td><td>تنزيل ملف النموذج وبياناته الوصفية، مع مطابقة الملف ببصمة SHA-256 المنشورة. وتذكر &quot;تراخيص الأطراف الثالثة&quot; الجهة التي تُجرَّب أولًا لكل نموذج (مشروع UVR أو Meta أو مستودع المؤلف في Hugging Face أو إصدارات ZFTurbo أو النسخة المُعاد رفعها لدى audio-separator) والجهة البديلة</td><td>عنوان IP، ومعرّف مكتبة Python <code>requests</code>، واسم ملف النموذج المطلوب</td><td>نعم: استخدم النماذج المنزّلة مسبقًا فقط. وبعد اكتمال ملفات النموذج يعمل دون إنترنت</td></tr>
+<tr><td>عند أول فصل بمحرك &quot;2 stems • Stem Fission&quot;، وبعد موافقتك في نافذة تذكر الحجم، إذا لم تكن الملفات لدى أي تطبيق ZLM على هذا الجهاز؛ ولا يتكرر إلا إذا تلفت أو حُذفت أو حلّ محلها إصدار جديد</td><td><code>huggingface.co</code> مع خوادم التنزيل <code>*.hf.co</code> (شركة Hugging Face: مستودع Meta ‏<code>facebook/stem-fission</code>)، و<code>github.com</code> مع <code>*.githubusercontent.com</code> (GitHub: إصدارات z3yim/ZLM-Audio-Studio-AI)</td><td>تنزيل ملفات النموذج من Meta وبرنامج المحرك الخاص بـ ZLM، مع مطابقة كل ملف ببصمة SHA-256 الثابتة</td><td>عنوان IP، ومعرّف البرنامج <code>ZLM-Audio-Studio</code>، واسم الملف المطلوب</td><td>نعم: اختر &quot;إلغاء&quot; أو استخدم محركًا آخر. وبعد التنزيل يعمل دون اتصال</td></tr>
+<tr><td>فقط أثناء تثبيت الاستوديو أو إصلاحه ببرنامج الإعداد</td><td>Microsoft WinGet (لتثبيت Python 3.11 وFFmpeg من إعداد Gyan وVisual C++ Redistributable عند غيابها فقط، وبعد موافقتك على تراخيصها في برنامج الإعداد)، و<code>pypi.org</code> و<code>files.pythonhosted.org</code> (فهرس حزم Python؛ ومكتبة diffq-fixed فقط بعد موافقتك على ترخيصها في الإعداد)، و<code>download.pytorch.org</code> (PyTorch). وتفتح أزرار &quot;قراءة الاتفاقية&quot; في برنامج الإعداد صفحة ترخيص الناشر في متصفحك</td><td>تثبيت بيئة التشغيل التي يحتاجها الاستوديو</td><td>عنوان IP؛ ويرسل WinGet وpip معرّفاتهما الخاصة التي تتضمن تفاصيل إصدار Windows وPython</td><td>نعم: اختر &quot;لا&quot; في نافذة التراخيص في برنامج الإعداد (لن يُثبَّت شيء)، أو لا تشغّل برنامج الإعداد، أو ثبّت هذه المكونات بنفسك مسبقًا. وإذا رفضت اتفاقية NVIDIA CUDA، يثبّت الإعداد نسخة PyTorch للمعالج (CPU) بدلًا منها</td></tr>
+</tbody></table></div>
+<p><strong>ملفات الصوت على أجهزة أخرى.</strong> إذا أشار مشروع إلى ملف صوت على جهاز آخر (مسار شبكة مثل <code>\\server\share</code>)، يسألك الاستوديو قبل فتحه. فتحه يجعل Windows يتصل بذلك الجهاز، وقد يستقبل بيانات تسجيل دخولك إلى Windows (NTLM). إذا اخترت «إبقاؤها غير متصلة» فلا يحدث أي اتصال، وتبقى تلك المقاطع غير متصلة حتى تعيد ربطها.</p>
+<p>ويشغّل الاستوديو أيضًا الأداة <code>nvidia-smi</code> محليًا لقراءة نوع بطاقة الرسوميات وحملها وحرارتها وذاكرتها لمراقب GPU، ويبقى ذلك على جهازك.</p>
+<p><strong>ONNX Runtime وبيانات التشخيص في Windows.</strong> يحمّل محرك الذكاء الاصطناعي مكتبة Microsoft ONNX Runtime. يمكن لنسخة Windows منها كتابة أحداث تشخيصية عبر نظام تتبع الأحداث في Windows (TraceLogging). لا يجمع الاستوديو هذه الأحداث ولا يرسلها، ويتعامل معها Windows وفق إعدادات بيانات التشخيص لديك (الإعدادات ← الخصوصية والأمان ← التشخيص والملاحظات).</p>
+<p>سياسات الخصوصية لهذه الجهات:</p>
+<ul>
+<li>GitHub: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a>
+</li>
+<li>Meta: <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer">https://www.facebook.com/privacy/policy/</a>
+</li>
+<li>Hugging Face: <a href="https://huggingface.co/privacy" rel="noopener noreferrer">https://huggingface.co/privacy</a>
+</li>
+<li>Microsoft (WinGet وVisual C++ وONNX Runtime وWindows): <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer">https://privacy.microsoft.com/privacystatement</a>
+</li>
+<li>مؤسسة Python للبرمجيات (PyPI): <a href="https://policies.python.org/pypi.org/Privacy-Notice/" rel="noopener noreferrer">https://policies.python.org/pypi.org/Privacy-Notice/</a>
+</li>
+<li>PyTorch / مؤسسة Linux: <a href="https://www.linuxfoundation.org/legal/privacy-policy" rel="noopener noreferrer">https://www.linuxfoundation.org/legal/privacy-policy</a>
+</li></ul>
+<h2>3. ما يُحفظ على جهازك</h2>
+<p>يُحفظ كل شيء ضمن حساب المستخدم في Windows، ولا يُشارك مع مستخدمين آخرين ولا يُرسل إلى الخارج.</p>
+<ul>
+<li><code>%LOCALAPPDATA%\ZLM Software\Audio Studio AI\</code>، أو <code>ZLM Software\Audio Studio AI\</code> داخل المجلد الذي اخترته في برنامج الإعداد
+<ul>
+<li><code>App\</code> إصدارات البرنامج ومؤشر المشغّل؛ و<code>runtime\</code> بيئة Python والمكتبات؛ و<code>Models\</code> نماذج الذكاء الاصطناعي المنزّلة.
+</li>
+<li><code>UserData\Stems\</code> و<code>UserData\Enhanced\</code> نتائج الفصل والتحسين بالذكاء الاصطناعي. نتائج الفصل ملفات عمل مؤقتة: عند إغلاق الاستوديو يُحذف منها ما لا يستخدمه مشروع محفوظ ولا لقطة استرجاع لجلسة أخرى، وبعد التوقف المفاجئ يُحذف عند التشغيل التالي. صدّر المسار إذا أردت الاحتفاظ به.
+</li>
+<li><code>UserData\Recovery.zlmaudio</code> و<code>UserData\RecoverySessions\</code> لقطات استرجاع تلقائية للمخطط الزمني المفتوح (إعدادات المقاطع ومسارات ملفاتك الصوتية).
+</li>
+<li><code>UserData\projects.json</code> فهرس بأماكن مشاريعك المحفوظة، حتى لا تُنظَّف نتائج الذكاء الاصطناعي التي تستخدمها؛ و<code>UserData\storage.json</code> إعدادات التخزين.
+</li>
+<li><code>Cache\</code> بيانات الموجات والتشغيل والمعاينة، ويمكن إعادة إنشائها.
+</li>
+<li><code>Logs\</code> سجلات بدء التشغيل والأعطال والإعداد. قد تحتوي على مسارات ملفات ورسائل أخطاء، وحجمها محدود.
+</li></ul>
+</li>
+<li><code>%LOCALAPPDATA%\ZLM Software\Shared Engines\</code> نموذج Stem Fission ومحركه، نسخة واحدة لكل تطبيقات ZLM، مع قائمة بتطبيقات ZLM التي تستخدمها (اسم التطبيق وإصداره فقط). ويحتفظ <code>%LOCALAPPDATA%\ZLM Software\Engine Downloads\</code> بالتنزيل غير المكتمل ليُستكمل لاحقًا.
+</li>
+<li>سجل Windows في <code>HKEY_CURRENT_USER\Software\ZLM Software\Audio Studio AI</code>: اللغة، والمظهر، وتفضيل التحديث، وآخر مجلد استوردت منه ملفات صوتية، وتنبيهات النماذج التي وافقت عليها، و<code>legal_accepted_version</code> و<code>legal_accepted_at</code> (إصدار الشروط الذي وافقت عليه ووقت الموافقة).
+</li>
+<li>تُحفظ المشاريع (<code>.zlmaudio</code>) والملفات المصدَّرة في المكان الذي تختاره. والمشاريع تخزّن مسارات ملفاتك الصوتية، لا نسخًا منها.
+</li>
+<li>ملفات عمل مؤقتة في مجلد Windows المؤقت، تُحذف بعد كل مهمة أو بالتنظيف التلقائي.
+</li></ul>
+<p>يحذف التنظيف التلقائي (الإعدادات ← إدارة التخزين) فقط ذاكرة التخزين المؤقت القابلة لإعادة الإنشاء، وبقايا المهام الفاشلة، والإصدارات القديمة من البرنامج، ونتائج الذكاء الاصطناعي التي لا يستخدمها أي مشروع معروف أو لقطة استرجاع، وملفات نماذج محركَي الفصل المحذوفين MDX-Net وMel-Band RoFormer. ولا يحذف أبدًا ملفاتك الصوتية الأصلية ولا ملفاتك المصدّرة ولا مشاريعك المحفوظة ولا النماذج الأخرى ولا بيئة التشغيل.</p>
+<h2>4. ما لا يفعله الاستوديو</h2>
+<p>لا تتبع، ولا إنشاء ملفات تعريفية، ولا بيع للبيانات أو مشاركتها. ولا وصول إلى بيانات المتصفحات أو جهات الاتصال أو الكاميرا أو التسجيل من الميكروفون. ولا تغيير لإعدادات Windows. ويعمل الاستوديو بصلاحيات المستخدم العادية.</p>
+<h2>5. حذف بياناتك</h2>
+<p>تؤدي إزالة التثبيت (إعدادات Windows ← التطبيقات) إلى حذف الاختصارات وتسجيل التطبيق، مع الإبقاء على النماذج والمشاريع والإعدادات والإصدارات ليستفيد منها أي تثبيت لاحق. أما ملفات Stem Fission المشتركة فتُحذف مع آخر تطبيق ZLM يستخدمها، وتبقى ما دام تطبيق آخر يستخدمها. ولحذف كل شيء، احذف بعد إزالة التثبيت مجلد التثبيت (<code>%LOCALAPPDATA%\ZLM Software\Audio Studio AI</code>، ما لم تختر مجلداً آخر في برنامج الإعداد) ومفتاح السجل <code>HKEY_CURRENT_USER\Software\ZLM Software\Audio Studio AI</code>، والمجلد <code>%LOCALAPPDATA%\ZLM Software\Engine Downloads</code> إن وُجد، واحذف أي مشاريع أو ملفات مصدَّرة حفظتها في أماكن أخرى. ويمكن إزالة Python وFFmpeg وVisual C++ Redistributable التي ثبّتها الإعداد بشكل منفصل من إعدادات Windows ← التطبيقات.</p>
+<h2>6. حقوقك والتواصل</h2>
+<p>لأن ZLM Software لا تتلقى بياناتك، فلا توجد لدينا بيانات عنك للاطلاع عليها أو تصحيحها أو حذفها. أما الطلبات المتعلقة ببيانات تحتفظ بها GitHub أو Meta أو Hugging Face أو Microsoft أو مؤسسة Python للبرمجيات أو PyTorch فتُوجَّه إليها. وللأسئلة حول هذه السياسة: <a href="https://github.com/z3yim/ZLM-Audio-Studio-AI/issues" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Audio-Studio-AI/issues</a>. وللإبلاغ عن الثغرات الأمنية: <a href="https://github.com/z3yim/ZLM-Audio-Studio-AI/security/policy" rel="noopener noreferrer">https://github.com/z3yim/ZLM-Audio-Studio-AI/security/policy</a>.</p>
+<h2>7. التعديلات</h2>
+<p>إذا تغيّرت طريقة تعامل الاستوديو مع البيانات، تُحدَّث هذه السياسة برقم إصدار وتاريخ جديدين في الإصدار نفسه.</p>
+</article>
+</body>
+</html>
